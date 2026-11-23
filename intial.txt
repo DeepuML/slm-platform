@@ -1,0 +1,3 @@
+Create a new project on modal called "SLM Trainig".
+Datasets downloading, cleaning and tokenization needs to be done from scratch . 
+HF project for this model also needs to be setup from scratch. 

@@ -1,0 +1,6 @@
+.env.local
+__pycache__/
+hf_tok/
+vol_tokenizer.json
+pilot_raw.jsonl
+*.npy
