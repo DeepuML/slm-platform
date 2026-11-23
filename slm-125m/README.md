@@ -4,10 +4,7 @@ End-to-end pipeline for a from-scratch 125M-parameter Llama-style language model
 trained on US case law, SEC filings and a small web slice, plus the work to
 instruction-tune it on a grounded Q&A dataset. Everything runs on
 [Modal](https://modal.com); data and checkpoints live on one Modal Volume (`slm-125m`).
-
-- Base model: [`thesreedath/slm-125m-base`](https://huggingface.co/thesreedath/slm-125m-base)
-  (12 layers, 768 hidden, 12 heads, 16,384-token byte-level BPE, 1,024 context, ~125.8M params)
-- Pretraining corpus: ~2.19B tokens (case-law ~39%, SEC ~39%, FineWeb-Edu ~21%)
+s
 
 ## Status
 
