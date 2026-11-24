@@ -4,14 +4,13 @@ End-to-end pipeline for a from-scratch 125M-parameter Llama-style language model
 trained on US case law, SEC filings and a small web slice, plus the work to
 instruction-tune it on a grounded Q&A dataset. Everything runs on
 [Modal](https://modal.com); data and checkpoints live on one Modal Volume (`slm-125m`).
-s
 
 ## Status
 
 | Stage | State |
 |---|---|
 | Phases 0-4: clean, dedup, decontaminate, tokenizer, tokenize | done |
-| Phase 5: pretraining / continued pretraining (`train.py`) | done (base model published) |
+| Phase 5: continued pretraining (`train.py`), epoch 11 on top of `thesreedath/slm-125m-base` | done, val ppl 8.136 |
 | Fine-tuning data, phase 1 (`sft_data.py`) | passage sampling works; Q&A generation in progress |
 | Fine-tuning, phase 2 (actual SFT run) | not started |
 
@@ -59,6 +58,45 @@ modal run modal_app.py::tokenize
 ```
 
 See `REPLICATION_GUIDE.md` for details and expected output.
+
+## Phase 5: continued pretraining (epoch 11)
+
+We did not train from scratch. We took the published
+[`thesreedath/slm-125m-base`](https://huggingface.co/thesreedath/slm-125m-base) (10 epochs,
+as stated in its model card) and trained **one more epoch** over the same corpus.
+
+**Its tokenizer differs from the one on our volume** (different vocab and merges), so our
+existing token files cannot be used with it. `retokenize` re-encodes the cleaned corpus with
+the base model's own tokenizer into `/data/tokens_sredhat` (2.04B train tokens, 20.6M val).
+The launcher asserts the two tokenizers match before training starts.
+
+```bash
+modal run modal_app.py::retokenize                    # ~10 min, cents
+modal run modal_app.py::smoke --max-steps 10          # 1 GPU, prints baseline val loss
+modal run --detach modal_app.py::pretrain             # 8xH100, ~20 min, 3,891 steps
+modal run modal_app.py::perplexity --model /data/checkpoints/continued_epoch11
+```
+
+Settings: 524,288 tokens/step, AdamW (0.9, 0.95), weight decay 0.1, grad clip 1.0, peak LR
+2e-4 cosine to 2e-5 with 100 warmup steps (a fresh optimizer; the base ships no optimizer
+state), bf16 autocast, DDP. One full pass over the train windows, sampled without
+replacement. Checkpoints every 500 steps; the run resumes automatically.
+
+Validation perplexity, same val split for both models (20.6M tokens):
+
+| Val set | Base (10 epochs) | Epoch 11 |
+|---|---|---|
+| Overall | 8.274 | **8.136** |
+| SEC filings | 4.846 | 4.697 |
+| Web (fineweb-edu) | 22.270 | 21.774 |
+| Case law | 8.276 | 8.310 |
+
+Gains come from SEC and web; case law is flat to slightly worse. The val split is a slice of
+our own corpus, so the numbers are not comparable to the base model card's 8.36, which uses
+its own split. Mid-run val loss rose briefly (2.142 at step 1,000) while the LR was high,
+then recovered as it decayed.
+
+Output: `/data/checkpoints/continued_epoch11` on the Modal volume.
 
 ## Fine-tuning dataset (`sft_data.py`)
 

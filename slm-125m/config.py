@@ -152,7 +152,7 @@ TRAIN = TrainConfig()
 class ContinueConfig:
     """Phase 5: continue training the published checkpoint for 1 epoch (no scratch run)."""
 
-    hf_model: str = "thesreedath/slm125m-live-base"
+    hf_model: str = "thesreedath/slm-125m-base"   # 10-epoch base; we add epoch 11
     epochs: int = 1
     lr: float = 2e-4               # re-warmed peak; original run ended at 6e-5
     min_lr: float = 2e-5
