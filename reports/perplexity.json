@@ -1,0 +1,92 @@
+{
+ "pretrained answer-eval": {
+  "loss": 3.1758,
+  "ppl": 23.946,
+  "tokens": 45233
+ },
+ "pretrained answer-val": {
+  "loss": 3.0413,
+  "ppl": 20.932,
+  "tokens": 49598
+ },
+ "pretrained text-case-law": {
+  "loss": 2.1175,
+  "ppl": 8.31,
+  "tokens": 7200897
+ },
+ "pretrained text-ALL": {
+  "loss": 2.0963,
+  "ppl": 8.136,
+  "tokens": 20594013
+ },
+ "pretrained text-fineweb-edu": {
+  "loss": 3.0807,
+  "ppl": 21.774,
+  "tokens": 4697616
+ },
+ "pretrained text-sec": {
+  "loss": 1.547,
+  "ppl": 4.697,
+  "tokens": 8695500
+ },
+ "sft answer-eval": {
+  "loss": 1.1165,
+  "ppl": 3.054,
+  "tokens": 45233
+ },
+ "sft answer-val": {
+  "loss": 1.0589,
+  "ppl": 2.883,
+  "tokens": 49598
+ },
+ "sft text-case-law": {
+  "loss": 2.3539,
+  "ppl": 10.527,
+  "tokens": 7200897
+ },
+ "sft text-ALL": {
+  "loss": 2.3437,
+  "ppl": 10.42,
+  "tokens": 20594013
+ },
+ "sft text-fineweb-edu": {
+  "loss": 3.3112,
+  "ppl": 27.419,
+  "tokens": 4697616
+ },
+ "sft text-sec": {
+  "loss": 1.8126,
+  "ppl": 6.126,
+  "tokens": 8695500
+ },
+ "dpo/v2_b0.3_lr2 answer-eval": {
+  "loss": 1.1944,
+  "ppl": 3.302,
+  "tokens": 45233
+ },
+ "dpo/v2_b0.3_lr2 answer-val": {
+  "loss": 1.1336,
+  "ppl": 3.107,
+  "tokens": 49598
+ },
+ "dpo/v2_b0.3_lr2 text-case-law": {
+  "loss": 2.3843,
+  "ppl": 10.852,
+  "tokens": 7200897
+ },
+ "dpo/v2_b0.3_lr2 text-ALL": {
+  "loss": 2.374,
+  "ppl": 10.74,
+  "tokens": 20594013
+ },
+ "dpo/v2_b0.3_lr2 text-fineweb-edu": {
+  "loss": 3.3454,
+  "ppl": 28.371,
+  "tokens": 4697616
+ },
+ "dpo/v2_b0.3_lr2 text-sec": {
+  "loss": 1.8407,
+  "ppl": 6.301,
+  "tokens": 8695500
+ }
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+transformers==4.46.3
+safetensors
+numpy
+pydantic>=2
+# CPU build of torch (install first):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch

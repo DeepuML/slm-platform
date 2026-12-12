@@ -418,20 +418,21 @@ ENCODE_BATCH = 1_000
 
 
 @app.function(image=ml_image, volumes=VOLUMES, timeout=60 * 40, cpu=8.0, memory=16_384)
-def tokenize_shard(source_name: str, shard_index: int, num_shards: int) -> dict:
+def tokenize_shard(source_name: str, shard_index: int, num_shards: int,
+                   tok_dir: str = config.TOKENIZER_DIR, out_root: str = config.TOKENS_DIR) -> dict:
     import glob
     import os
 
     import numpy as np
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(config.TOKENIZER_DIR)
+    tok = AutoTokenizer.from_pretrained(tok_dir)
     eos_id = tok.convert_tokens_to_ids(config.SPECIAL_TOKENS["eos_token"])
     seq_len = config.SEQ_LEN
-    os.makedirs(config.TRAIN_TOKENS_DIR, exist_ok=True)
-    os.makedirs(config.VAL_TOKENS_DIR, exist_ok=True)
-    train_path = f"{config.TRAIN_TOKENS_DIR}/{source_name}-{shard_index:03d}.bin"
-    val_path = f"{config.VAL_TOKENS_DIR}/{source_name}-{shard_index:03d}.bin"
+    os.makedirs(f"{out_root}/train", exist_ok=True)
+    os.makedirs(f"{out_root}/val", exist_ok=True)
+    train_path = f"{out_root}/train/{source_name}-{shard_index:03d}.bin"
+    val_path = f"{out_root}/val/{source_name}-{shard_index:03d}.bin"
     buf: list[int] = []
     win_count = n_train = n_val = 0
     corpus_files = sorted(glob.glob(f"{config.CORPUS_DIR}/{source_name}/*.txt"))
@@ -480,7 +481,7 @@ def tokenize_shard(source_name: str, shard_index: int, num_shards: int) -> dict:
 
 
 @app.function(image=ml_image, volumes=VOLUMES)
-def write_token_index(results: list) -> dict:
+def write_token_index(results: list, out_root: str = config.TOKENS_DIR) -> dict:
     import json
 
     shards = [r for r in results if r]
@@ -489,12 +490,42 @@ def write_token_index(results: list) -> dict:
              "val_windows": sum(r["val_windows"] for r in shards),
              "train_tokens": sum(r["train_tokens"] for r in shards),
              "val_tokens": sum(r["val_tokens"] for r in shards), "shards": shards}
-    with open(f"{config.TOKENS_DIR}/index.json", "w", encoding="utf-8") as fh:
+    with open(f"{out_root}/index.json", "w", encoding="utf-8") as fh:
         json.dump(total, fh, indent=2)
     volume.commit()
     print(f"index: train={total['train_tokens']/1e9:.2f}B tok ({total['train_windows']} win), "
           f"val={total['val_tokens']/1e6:.1f}M tok ({total['val_windows']} win)")
     return total
+
+
+SREDHAT_TOKENIZER_DIR = f"{config.DATA_ROOT}/tokenizer_sredhat"
+SREDHAT_TOKENS_DIR = f"{config.DATA_ROOT}/tokens_sredhat"
+
+
+@app.function(image=ml_image, volumes=VOLUMES)
+def fetch_base_tokenizer(repo: str) -> int:
+    """Copy the base model's tokenizer onto the volume (its vocab differs from ours)."""
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(repo)
+    tok.save_pretrained(SREDHAT_TOKENIZER_DIR)
+    volume.commit()
+    for k, t in config.SPECIAL_TOKENS.items():
+        if k != "unk_token":
+            assert tok.convert_tokens_to_ids(t) != tok.unk_token_id, t
+    print("eos id", tok.convert_tokens_to_ids(config.SPECIAL_TOKENS["eos_token"]), "vocab", len(tok))
+    return len(tok)
+
+
+@app.local_entrypoint()
+def retokenize(repo: str = config.CONT.hf_model):
+    """Re-encode our cleaned corpus with the base model's own tokenizer."""
+    fetch_base_tokenizer.remote(repo)
+    work = [(n, i, k, SREDHAT_TOKENIZER_DIR, SREDHAT_TOKENS_DIR)
+            for n, k in TOKENIZE_SHARDS.items() for i in range(k)]
+    print(f"Launching {len(work)} retokenize workers...")
+    results = list(tokenize_shard.starmap(work))
+    write_token_index.remote(results, SREDHAT_TOKENS_DIR)
 
 
 @app.local_entrypoint()
@@ -605,11 +636,11 @@ def _launch_training(nproc: int, max_steps: int, run_tag: str) -> None:
     volume.reload()
     model_dir = snapshot_download(config.CONT.hf_model, local_dir="/root/hf_model")
     a = AutoTokenizer.from_pretrained(model_dir).get_vocab()
-    b = AutoTokenizer.from_pretrained(config.TOKENIZER_DIR).get_vocab()
-    assert a == b, "HF tokenizer differs from the volume tokenizer"
+    b = AutoTokenizer.from_pretrained(SREDHAT_TOKENIZER_DIR).get_vocab()
+    assert a == b, "base model tokenizer differs from the one used to encode the tokens"
     print("tokenizer check OK, vocab", len(a))
     env = {**os.environ, "MAX_STEPS": str(max_steps), "RUN_TAG": run_tag,
-           "MODEL_DIR": model_dir, "PYTHONPATH": "/root"}
+           "MODEL_DIR": model_dir, "TOKENS_ROOT": SREDHAT_TOKENS_DIR, "PYTHONPATH": "/root"}
     proc = subprocess.Popen(["torchrun", "--standalone", f"--nproc_per_node={nproc}", "/root/train.py"],
                             env=env, cwd="/root")
     # Persist checkpoints/metrics written by the trainer while it runs.
@@ -626,12 +657,12 @@ def _launch_training(nproc: int, max_steps: int, run_tag: str) -> None:
 
 @app.function(image=train_image, volumes=VOLUMES, gpu="H100:1", timeout=60 * 30)
 def train_smoke(max_steps: int = 10) -> None:
-    _launch_training(1, max_steps, "smoke")
+    _launch_training(1, max_steps, "v2smoke")
 
 
 @app.function(image=train_image, volumes=VOLUMES, gpu="H100:8", timeout=60 * 60 * 3, retries=1)
 def train_full() -> None:
-    _launch_training(8, 0, "full")
+    _launch_training(8, 0, "epoch11")
 
 
 @app.local_entrypoint()
@@ -642,3 +673,49 @@ def smoke(max_steps: int = 10):
 @app.local_entrypoint()
 def pretrain():
     train_full.remote()
+
+
+# ---- Phase 5b: independent perplexity eval of a saved model, per source ----
+@app.function(image=train_image, volumes=VOLUMES, gpu="H100:1", timeout=60 * 30)
+def eval_ppl(model_ref: str) -> dict:
+    import glob
+    import math
+    import os
+
+    import numpy as np
+    import torch
+    from transformers import LlamaForCausalLM
+
+    volume.reload()
+    if not model_ref.startswith("/"):
+        from huggingface_hub import snapshot_download
+        model_ref = snapshot_download(model_ref)
+    model = LlamaForCausalLM.from_pretrained(model_ref, torch_dtype=torch.float32).cuda().eval()
+    seq = config.SEQ_LEN
+    by_src: dict[str, list[float]] = {}
+    for path in sorted(glob.glob(f"{SREDHAT_TOKENS_DIR}/val/*.bin")):
+        src = os.path.basename(path).rsplit("-", 1)[0]
+        arr = np.fromfile(path, dtype=np.uint16).reshape(-1, seq)
+        agg = by_src.setdefault(src, [0.0, 0])
+        for s in range(0, len(arr), 32):
+            x = torch.from_numpy(arr[s:s + 32].astype(np.int64)).cuda()
+            with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+                loss = model(input_ids=x, labels=x).loss.item()
+            n = x.shape[0] * (seq - 1)
+            agg[0] += loss * n
+            agg[1] += n
+    out, tl, tn = {}, 0.0, 0
+    for src, (l, n) in sorted(by_src.items()):
+        out[src] = {"loss": l / n, "ppl": math.exp(l / n), "tokens": n}
+        tl += l
+        tn += n
+    out["ALL"] = {"loss": tl / tn, "ppl": math.exp(tl / tn), "tokens": tn}
+    print(model_ref)
+    for k, v in out.items():
+        print(f"  {k:<12} loss={v['loss']:.4f}  ppl={v['ppl']:.3f}  tokens={v['tokens']:,}")
+    return out
+
+
+@app.local_entrypoint()
+def perplexity(model: str = f"{config.CONT.out_dir}_epoch11"):
+    eval_ppl.remote(model)

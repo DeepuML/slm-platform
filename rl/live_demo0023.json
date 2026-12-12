@@ -1,0 +1,791 @@
+{
+ "summary": {
+  "sft": {
+   "qa": {
+    "pass_rate": 0.75,
+    "f1": 0.49,
+    "finished": 1.0,
+    "words": 30.4
+   },
+   "ALL": {
+    "pass_rate": 0.73,
+    "f1": 0.432,
+    "finished": 0.99,
+    "words": 30.5
+   },
+   "extract": {
+    "pass_rate": 0.45,
+    "f1": 0.281,
+    "finished": 0.95,
+    "words": 9.9
+   },
+   "summarize": {
+    "pass_rate": 0.75,
+    "f1": 0.319,
+    "finished": 1.0,
+    "words": 46.5
+   },
+   "rewrite": {
+    "pass_rate": 0.85,
+    "f1": 0.483,
+    "finished": 1.0,
+    "words": 31.9
+   },
+   "unanswerable": {
+    "pass_rate": 0.85,
+    "f1": 0.585,
+    "finished": 1.0,
+    "words": 33.6
+   }
+  },
+  "dpo/demo0023": {
+   "qa": {
+    "pass_rate": 0.75,
+    "f1": 0.525,
+    "finished": 1.0,
+    "words": 35.0
+   },
+   "ALL": {
+    "pass_rate": 0.72,
+    "f1": 0.433,
+    "finished": 1.0,
+    "words": 33.1
+   },
+   "extract": {
+    "pass_rate": 0.5,
+    "f1": 0.234,
+    "finished": 1.0,
+    "words": 19.6
+   },
+   "summarize": {
+    "pass_rate": 0.75,
+    "f1": 0.351,
+    "finished": 1.0,
+    "words": 44.5
+   },
+   "rewrite": {
+    "pass_rate": 0.8,
+    "f1": 0.457,
+    "finished": 1.0,
+    "words": 29.2
+   },
+   "unanswerable": {
+    "pass_rate": 0.8,
+    "f1": 0.597,
+    "finished": 1.0,
+    "words": 37.4
+   },
+   "vs_sft": {
+    "identical_answers": 16,
+    "win": 29,
+    "loss": 14,
+    "tie_or_split": 41,
+    "win_rate_decisive": 0.674
+   }
+  }
+ },
+ "n_questions": 100,
+ "seconds": 143,
+ "samples": [
+  {
+   "task": "qa",
+   "instruction": "What factors contributed to the increase in net revenue?",
+   "reference": "The increases in net revenue were primarily due to increases in the licensing of anti-virus software products to new customers and renewing expiring anti-virus licenses, and to a lesser extent, the licensing of network management, security and help desk software to new and existing customers.",
+   "sft": "The increase in net revenue was primarily due to an increase in the licensing of anti-virus software products to new and existing customers, which contributed to the increase in both 1996 and 1995.",
+   "dpo/demo0023": "The increase in net revenue was primarily due to an increase in the licensing of anti-virus software products to new and existing customers, as mentioned in the passage."
+  },
+  {
+   "task": "qa",
+   "instruction": "Which of the two managing entities, ECOC or EMC, has more direct control over the company's financial decisions and operations?",
+   "reference": "EMC has more direct control over the company's financial decisions and operations since it is the managing general partner and has full and exclusive responsibility and authority to manage the company, whereas ECOC is described as having the on-line off-track betting system and daily receivables management.",
+   "sft": "Empire has more direct control over the company's financial decisions and operations, as stated in the passage.",
+   "dpo/demo0023": "Empire has more direct control over the company's financial decisions and operations, including declaring and authorizing cash distributions, making employment decisions, determining executive compensation and making investment decisions, and other decisions normally made by executive officers and directors of a corporation."
+  },
+  {
+   "task": "qa",
+   "instruction": "Which entities are included in the consolidated financial statements?",
+   "reference": "The consolidated financial statements include the accounts of The Williams Companies, Inc., as stated in Note 1 of the financial statements.",
+   "sft": "The consolidated financial statements include the accounts of The Williams Companies, Inc. and its subsidiaries, including The Williams Companies, Inc.",
+   "dpo/demo0023": "The consolidated financial statements include the accounts of The Williams Companies, Inc."
+  },
+  {
+   "task": "qa",
+   "instruction": "How many young women were on the panel?",
+   "reference": "According to the passage, there were seven men, one black woman in her twenties, and four older women on the panel, making a total of eight women. The passage specifically mentions three young women of the same age group, indicating that there were at least three young women on the panel.",
+   "sft": "The passage does not state the number of young women on the panel. It only mentions that the defendant was exercising challenges in violation of Commonwealth v. Soares, 377 Mass. 461, 490, cert. denied, 444 U.S. 881 (1979).",
+   "dpo/demo0023": "The passage does not state the number of young women on the panel. It only mentions that the black woman in her twenties was born in 1964."
+  },
+  {
+   "task": "qa",
+   "instruction": "Why is it advisable to conduct an intervention with an interventionist present?",
+   "reference": "The passage suggests that while you can have an intervention without an expert present, it is sometimes advisable to conduct it with an interventionist due to their expertise in handling such situations seamlessly.",
+   "sft": "It is advisable to conduct an intervention with an interventionist present to help the addict address the addict’s concerns and to address their concerns effectively.",
+   "dpo/demo0023": "It is advisable to conduct an intervention with an interventionist present because it is advisable to conduct it with an interventionist, as mentioned in the passage."
+  },
+  {
+   "task": "qa",
+   "instruction": "When was the amended complaint prepared and filed?",
+   "reference": "According to the passage, the amended complaint was prepared and filed on January 8, 1974, in response to an order sustaining a motion to strike.",
+   "sft": "The amended complaint was prepared and filed on January 8, 1974, according to the passage.",
+   "dpo/demo0023": "The amended complaint was prepared and filed on January 8, 1974, according to the passage."
+  },
+  {
+   "task": "qa",
+   "instruction": "Why did the trial judge hold that the plaintiff was not entitled to a commission?",
+   "reference": "The trial judge held that the plaintiff was not entitled to a commission because he found that the sale was not the result of the broker's efforts, which is a common requirement for commission in real estate transactions.",
+   "sft": "The trial judge held that the plaintiff was not entitled to a commission because the contract created an exclusive agency, and the contract was not ambiguous as to the exact kind of sale that the Edison Company easement represented.",
+   "dpo/demo0023": "The trial judge held that the plaintiff was not entitled to a commission because the owner produced and negotiated the sale, and the agent was not entitled to a commission because the broker was not the producing cause of the sale."
+  },
+  {
+   "task": "qa",
+   "instruction": "According to the passage, what did the defendant do that led to the issuance of an order to show cause and a bench warrant?",
+   "reference": "The defendant allegedly failed to remain under the supervision and control of the Probation Department and failed to truthfully report monthly at times and in a manner specified by the Probation Department, leading to an order to show cause why his probation should not be revoked and a bench warrant being issued.",
+   "sft": "The defendant's posting of a bail bond did not affect the applicability of the rule, the court held, because bail constituted constructive custody over the defendant, and the appellate court declined to call upon the resources of the court for a review of the defendant's absconding from probation.",
+   "dpo/demo0023": "The defendant's posting of a bail bond did not affect the applicability of the rule, the court held, because bail constituted constructive custody over the defendant, and the appellate court declined to call upon the resources of this court for a review of the failure to comply with the supervision requirements of probation."
+  },
+  {
+   "task": "qa",
+   "instruction": "According to the passage, what are the reasons why the PRC continued to utilize vertical kilns in the late 1980s?",
+   "reference": "According to the passage, the PRC continued to utilize vertical kilns due to their lower investment costs, simplicity of design, shorter construction time and production goals, and relatively less sophisticated technological requirements.",
+   "sft": "The PRC continued to utilize vertical kilns because it was able to use the 'wet process' or a combination for the production of cement, which inhibits the ability to distribute the volume of products necessary to justify the higher investment.",
+   "dpo/demo0023": "The passage states that the PRC continued to utilize vertical kilns because the Company believes that there will be a greater shift to rotary kiln technology because vertical kilns are not expected to be able to satisfy significantly increased demand."
+  },
+  {
+   "task": "qa",
+   "instruction": "According to the passage, why is it unnecessary to require the same procedures for comprehensive plans as for ordinances?",
+   "reference": "Comprehensive plans and ordinances have different procedural processes because they serve different purposes. Planning, through a comprehensive plan, contemplates the evolution of an overall program or design for the present and future physical development of a total area and services, while ordinances impose immediate restrictions on land use.",
+   "sft": "It is unnecessary to require the same procedures for comprehensive plans as for ordinances because the comprehensive plan is not an ordinance and the county's comprehensive development plan is not an ordinance.",
+   "dpo/demo0023": "It is unnecessary to require the same procedures for comprehensive plans as for ordinances because both the regional solid waste management plan and the comprehensive plan are not an ordinance or have the force or effect of law, and they do not necessarily impose immediate restrictions on land use, but rather 'contemplates the evolvement of an over-all program or design of the present and future physical development of a total area and services.'"
+  },
+  {
+   "task": "qa",
+   "instruction": "How many more graduates does the College produce in Natural Science and Engineering compared to Scholars Of Magic?",
+   "reference": "The College turns out 80 graduates in Natural Science and Engineering each year, outnumbering the Scholars Of Magic four to one, implying there are 20 Scholars Of Magic graduates annually, making 60 more graduates in Natural Science and Engineering than Scholars Of Magic.",
+   "sft": "The College produces more graduates in Natural Science and Engineering than Scholars of Magic, according to the passage.",
+   "dpo/demo0023": "The College produces more than one-half of its graduates each year, according to the passage."
+  },
+  {
+   "task": "qa",
+   "instruction": "What is the principal source of the Corporation's cash revenues?",
+   "reference": "The principal source of the Corporation's cash revenues is dividends from the Banks, according to the passage.",
+   "sft": "The principal source of the Corporation's cash revenues is dividends from the Banks.",
+   "dpo/demo0023": "The principal source of the Corporation's cash revenues is dividends from the Banks. Various federal and state laws and regulations limit the amount of dividends the Banks can pay to the Corporation without regulatory approval."
+  },
+  {
+   "task": "qa",
+   "instruction": "Why does the court mention the terms 'abscond' and 'escape' in its discussion?",
+   "reference": "The court mentioned the terms 'abscond' and 'escape' to highlight that the purpose behind the defendant's actions are key in determining whether the defendant has absconded, and that the defendant must intend to evade justice by flight, hiding, or avoiding supervision.",
+   "sft": "The court mentions that the term 'abscond' is used in the context of the defendant's absconding from probation, as it is used in the context of the defendant's failure to return to the jurisdiction as required by the trial court's order.",
+   "dpo/demo0023": "The court discusses the terms 'abscond' and 'escape' in its discussion because they show that the purpose behind the defendant's actions is key, indicating that the defendant must intend to evade justice by flight, by hiding, by avoiding probation supervision, or by some combination of those actions."
+  },
+  {
+   "task": "qa",
+   "instruction": "What does the passage suggest about the advantages of having a wider perspective?",
+   "reference": "The passage suggests that having a wider perspective, like viewing a jungle from the top, helps in setting well-informed targets and reduces the likelihood of significant deviations, making it easier to navigate challenges and achieve success.",
+   "sft": "The passage suggests that having a wider perspective helps people set targets that are well informed and reduces the chances of huge variances, which can lead to bigger mistakes and more success.",
+   "dpo/demo0023": "The passage suggests that having a wider perspective helps people set target that is well informed and reduces the chances of huge variances, which is a significant benefit for those in the past and is crucial for achieving great success in today's hypercompetitive business environment."
+  },
+  {
+   "task": "qa",
+   "instruction": "What financial condition was the Company required to maintain under the terms of the Loan?",
+   "reference": "The terms of the Loan required the Company to maintain certain financial ratios and remain in compliance with other financial and non-financial covenants.",
+   "sft": "The Company was required to maintain under the terms of the Loan, as stated in the passage.",
+   "dpo/demo0023": "The Company was in compliance with the debt covenants at December 28, 1997, according to the passage."
+  },
+  {
+   "task": "qa",
+   "instruction": "Why does the passage mention the variations in local district court rules?",
+   "reference": "The passage mentions the variations in local district court rules to highlight the inconsistency in current practices regarding the filing of documents with copies or electronically-generated signatures of attorneys.",
+   "sft": "The passage mentions variations in local district court rules ranging from the Fourth Judicial District's Rule 3F (\"Documents may be submitted for filing by email or facsimile\" to the Sixth Judicial District's Rule 10 (no fax filing \"absent actual emergency\")).",
+   "dpo/demo0023": "The passage mentions variations in local district court rules varying from the Fourth Judicial District's Rule 3F (\"Documents may be submitted for filing by email or facsimile...\") to the Sixth Judicial District's Rule 10 (no fax filing \"absent actual emergency\")."
+  },
+  {
+   "task": "qa",
+   "instruction": "What is the policy of the Federal Reserve regarding a bank holding company's role during financial stress at its subsidiary banks?",
+   "reference": "The policy of the Federal Reserve is that a bank holding company should stand ready to use its resources to provide adequate capital funds to its subsidiary banks during periods of financial stress or adversity.",
+   "sft": "The Federal Reserve has issued regulations under the BHC Act requiring a bank holding company to serve as a source of financial and managerial strength to its subsidiary banks, according to the passage.",
+   "dpo/demo0023": "The Federal Reserve policy regarding a bank holding company's role during financial stress at its subsidiary banks is to stand ready to use its resources to provide adequate capital funds to its subsidiary banks during periods of financial stress or adversity."
+  },
+  {
+   "task": "qa",
+   "instruction": "Compare the charges in the original information and the amended information to determine if there was a change in the nature or identity of the offense.",
+   "reference": "The charges in the original and amended information were identical in nature and identity, both alleging that the defendant aided or abetted the unlawful delivery of a controlled substance, which is a violation of § 28-206, not § 28-205. The reference to § 28-206 was an error but did not change the nature or identity of the offense.",
+   "sft": "The original information charged that the defendant did 'aid or abet' the unlawful delivery of a controlled substance, but the amended information did not charge a crime other than the one on which the defendant had his preliminary hearing.",
+   "dpo/demo0023": "The original information charged that the defendant did 'aid or abet' the unlawful delivery of a controlled substance, but the amended information did not charge a crime other than the one on which the defendant had his preliminary hearing."
+  },
+  {
+   "task": "qa",
+   "instruction": "What is the capacity of the tube-making machines in terms of annual production?",
+   "reference": "The passage states that the tube-making machines can produce in excess of 500,000 tons of tubing annually.",
+   "sft": "The passage does not state the capacity of the tube-making machines in terms of annual production. It only mentions that the Registrant has sixteen tube-making machines operating in two locations in the Chicago area.",
+   "dpo/demo0023": "The passage does not state the capacity of the tube-making machines in terms of annual production. It only mentions that the Registrant has sixteen tube-making machines operating in two locations in the Chicago area."
+  },
+  {
+   "task": "qa",
+   "instruction": "What is the definition of second-hand smoke according to the passage?",
+   "reference": "Second-hand smoke is defined as tobacco smoke emitted from a lit cigarette, cigar, pipe, or hookah.",
+   "sft": "The passage states that second-hand smoke is defined as tobacco smoke emitted from a lit cigarette, cigar, pipe, or hookah, and that it is dangerous to breathe in another room or turn on a fan.",
+   "dpo/demo0023": "The passage does not state the definition of second-hand smoke. It only mentions that third-hand smoke is defined as tobacco smoke emitted from a lit cigarette, cigar, pipe, or hookah."
+  },
+  {
+   "task": "extract",
+   "instruction": "Identify the date and type of agreement that governs the relationship between Swift Energy Managed Pension Assets Partnership 1990-B, Ltd. and Swift Energy Income Partners 1990-B, Ltd.",
+   "reference": "{\"date\": \"June 30, 1990\", \"type\": \"Net Profits and Overriding Royalty Interest Agreement\"}",
+   "sft": "{\"date\": \"June 30, 1990\"}",
+   "dpo/demo0023": "The date and type of agreement are listed in the passage: Swift Energy Income Partners 1990-B, Ltd."
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the principal amount of the Residence Inn - Nashville (Airport) note payable as of December 31, 1995.",
+   "reference": "{\"principal_amount\": \"$9,250,000\"}",
+   "sft": "{\"principal_amount\": \"$18,739,000\", \"principal_amount\": \"$9,336,000\"}",
+   "dpo/demo0023": "The principal amount of the Residence Inn-Nashville (Airport) note payable as of December 31, 1995 is $9,250,000, which is $300,000 per annum."
+  },
+  {
+   "task": "extract",
+   "instruction": "Classify whether a rosemary bush is considered a thicket based on the passage.",
+   "reference": "A rosemary bush is not explicitly classified as a thicket in the passage, but it could be considered one based on the context provided.",
+   "sft": "{\"classification\": \"No\"}",
+   "dpo/demo0023": "The passage does not state whether a rosemary bush is considered a thicket based on the passage. It only mentions that the deck has two types of cover for wildlife."
+  },
+  {
+   "task": "extract",
+   "instruction": "Classify the documents listed under '4.1' and '4.1.1' as either 'By-Laws' or 'Amended and Restated By-Laws'.",
+   "reference": "{\"4.1\": \"Note Agreement\", \"4.1.1\": \"First Amendment to Note Agreement\"}",
+   "sft": "{\"document\": \"4.1\"}",
+   "dpo/demo0023": "{\"document\": \"4.1\"}"
+  },
+  {
+   "task": "extract",
+   "instruction": "List the parties and the victim in the kidnapping case.",
+   "reference": "{\"parties\": [\"State\", \"Niemeyer\"], \"victim\": \"Dawn Siok\"}",
+   "sft": "{\"parties\": [\"The defendant\", \"Dawn Siok\"]}",
+   "dpo/demo0023": "The defendant in the kidnapping case was the defendant and Wayne and Joel. They were together for a short time and then returned to the apartment."
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the effective date of the letter from Grant Thornton to the SEC.",
+   "reference": "{\"date\": \"May 2, 1997\"}",
+   "sft": "{\"effective_date\": \"March 2, 1997\"}",
+   "dpo/demo0023": "{\"effective_date\": \"May 2, 1997\"}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the amount of stolen goods and the name of the victim.",
+   "reference": "{\"amount\": \"$25 worth of feathers\", \"victim\": \"H.W. Beilke, the produce dealer\"}",
+   "sft": "{\"amount\": \"$25\", \"name\": \"Typhoid fever\"}",
+   "dpo/demo0023": "{\"amount\": \"$25 worth of feathers stolen from the produce dealer, H.W. Beilke\", \"name\": \"$25 worth of feathers stolen from the produce dealer, H.W. Beilke\"}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Classify the status of the letters u and j in the 16th century.",
+   "reference": "{\"status\": \"introduced as distinct from v and i\"}",
+   "sft": "{\"response\": \"The letters u and j are replaced by gh\"}",
+   "dpo/demo0023": "The passage does not state the status of the letters u and j in the 16th century. It only mentions that the letters u and j are still used in formal writing for certain words of Greek or Latin origin."
+  },
+  {
+   "task": "extract",
+   "instruction": "Classify the roles of the persons mentioned in the passage as either a financial role or an operational role.",
+   "reference": "[{\"name\": \"Conner\", \"role\": \"financial\"}, {\"name\": \"Lynn C. Batory\", \"role\": \"financial\"}, {\"name\": \"David Hall\", \"role\": \"operational\"}, {\"name\": \"Charles D. Hall\", \"role\": \"operational\"}]",
+   "sft": "{\"response\": \"Mr. Conner was employed by the public accounting firm of Haskins and Sells as the Controller and Chief Financial Officer\"}",
+   "dpo/demo0023": "{\"response\": \"Mr. Conner was elected as a director of the Company in January, 1998 to serve as a director of the Company\"}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Classify the type of injury that chondrocytes can respond to with mitotic division.",
+   "reference": "Response: Mild compression, Osteoarthritis, or lacerative injury.",
+   "sft": "{\"injury\": \"chondrocytes\", \"injury\": \"chondrocytes\"}",
+   "dpo/demo0023": "The type of injury that chondrocytes can respond to with mitotic division is that the chondrocytes react to change into a more immature cell, called a chondroblast, which is capable of proliferation and repair."
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the number of dealers in the worldwide network as of June 30, 1996.",
+   "reference": "{\"number_of_dealers\": \"170\"}",
+   "sft": "{\"number_of_ dealers\": \"100\"}",
+   "dpo/demo0023": "{\" dealers\": \"100\"}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Determine the years in which the Stock Purchase Plan and the Long-Term Incentive Plan were referred to.",
+   "reference": "{\"stock_purchase_plan_year\": \"1993\", \"long_term_incentive_plan_year\": \"1994\"}",
+   "sft": "{\"years\": [\"July 28, 1993\", \"April 1, 1994\"]}",
+   "dpo/demo0023": "The passage does not state the years in which the Stock Purchase Plan and the Long-Term Incentive Plan were referred to. It only mentions that the Registrant's Form 10-K Annual Report for the fiscal year ended April 30, 1995 is incorporated by reference."
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the date when the defendant was arrested.",
+   "reference": "{\"date\": \"April 16, 1980\"}",
+   "sft": "{\"date\": \"April 16, 1980\"}",
+   "dpo/demo0023": "The defendant was arrested on April 16, 1980."
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the dates or times mentioned in the passage and list them as JSON.",
+   "reference": "{\"dates_times\": [\"hours before\", \"some time later\", \"immediately upon Deputy Power's arrival at the scene\"]}",
+   "sft": "{\"dates\": [\"January 1, 1996\", \"January 1, 1997\"]}",
+   "dpo/demo0023": "{\"dates\": [\"January 1, 1996\", \"January 1, 1997\"]}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Classify the standard of review for factual findings and legal determinations in a pretrial motion to suppress.",
+   "reference": "{\"factual_findings\": \"clear error\", \"legal_determinations\": \"de novo\"}",
+   "sft": "The standard of review for factual findings and legal determinations is de novo. The district court's factual findings are clearly erroneous if they do not have evidentiary support in the record or if they were induced by an erroneous view of the law.",
+   "dpo/demo0023": "The standard of review for factual findings and legal determinations de novo is de novo. The district court's factual findings are clearly erroneous if they do not have evidentiary support in the record or if it was induced by an erroneous view of the law."
+  },
+  {
+   "task": "extract",
+   "instruction": "List the parties and the date of the Note Agreement.",
+   "reference": "{\"parties\": [\"Haverty Furniture Companies, Inc.\", \"The Prudential Purchasers (The Prudential Insurance Company of America) c/o Prudential Capital Group\"], \"date\": \"December 29, 1993\"}",
+   "sft": "{\"parties\": [\"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\"",
+   "dpo/demo0023": "{\"parties\": [\"Haley Furniture Companies, Inc.\", \"Haley Furniture Companies, Inc.\", \"The Prudential Insurance Company of America\"]}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the parties involved in the interpleader action.",
+   "reference": "{\"parties\": [\"UAB\", \"International\"]}",
+   "sft": "{\"parties\": [\"Gilliam\", \"UAB\"]}",
+   "dpo/demo0023": "{\"parties\": [\"Gilliam\", \"UAB\"]}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Extract the names of individuals who joined Inland in 1985.",
+   "reference": "{\"names\": [\"MARK ZALATORIS\", \"PATRICIA A. CHALLENGER\"]}",
+   "sft": "{\"individuals\": [\"Director\", \"Director\"]}",
+   "dpo/demo0023": "{\"instructors\": [\"Inland Real Estate Investment Corporation\", \"Master's degree in Accounting and Taxation\"]}"
+  },
+  {
+   "task": "extract",
+   "instruction": "Determine the time period during which the Beers family was active in map publishing.",
+   "reference": "{\"time_period\": \"1850 - 1886\"}",
+   "sft": "{\"time_period\": \"1873\"}",
+   "dpo/demo0023": "The passage does not state the time period during which the Beers family was active in map publishing. It only mentions that the Beers family was active in map publishing."
+  },
+  {
+   "task": "extract",
+   "instruction": "List all stock option plans and their years as JSON with keys 'name' and 'year'.",
+   "reference": "[{\"name\": \"10.15 1982 Stock Option Plan of FTX\", \"year\": \"1982\"}, {\"name\": \"10.16 FTX 1992 Stock Incentive Unit Plan\", \"year\": \"1992\"}, {\"name\": \"10.17 1988 Stock Option Plan for Non-Employee Directors of FTX\", \"year\": \"1988\"}, {\"name\": \"10.19 FTX 1996 Stock Option Plan\", \"year\": \"1996\"}]",
+   "sft": "{\"dates\": [\"1988\", \"February 1, 1989\", \"December 22, 1988\"]}",
+   "dpo/demo0023": "{\"status\": \"FTC\", \"year\": \"1988\"}"
+  },
+  {
+   "task": "summarize",
+   "instruction": "Summarize the passage in one sentence.",
+   "reference": "The court found that the detention of Darwin was not an operative factor in causing his confession and ruled that he could not claim the arrest under the bench warrant was illegal after the verdict.",
+   "sft": "The passage discusses the court's understanding of the holding in Wong Sun v. United States, 371 U.S. 471, 485, 83 S. Ct. 407, 9 L. Ed. 2d 441, and the court's understanding of the holding in Traub, 151 Conn. 246, 249.",
+   "dpo/demo0023": "The passage discusses the court's understanding of the holding in Wong Sun v. United States, 371 U.S. 471, 485, 83 S. Ct. 407, 9 L. Ed. 2d 441, and the court's understanding of the holding in Traub, 151 Conn. 246, 249."
+  },
+  {
+   "task": "summarize",
+   "instruction": "List three key facts from the passage using bullet points.",
+   "reference": "[\"Mason fell from a height of eighty-two feet and struck scaffolding fifty feet above ground level.\", \"- Mason remained unconscious or semi-conscious for several weeks after the fall.\", \"- An operation involving multiple burr holes in Mason's skull was performed to remove a bilateral subdural hygroma.\"]",
+   "sft": "- Mason was employed as a steel worker by Braun.\n- Braun was a medical doctor and had an admittedly qualified neuro-surgeon.\n- Mason was treated by an admittedly qualified neuro-surgeon.\n- Braun was treated by an admittedly qualified neuro-surgeon.",
+   "dpo/demo0023": "- Mason was employed as a steel worker by Braun.\n- The injury to the brain occurred on January 26, 1956.\n- Braun was taken in an unconscious condition to St. Francis Hospital and placed under the care of an admittedly qualified neuro-surgeon."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Summarize the passage in one sentence.",
+   "reference": "The McDonnell Douglas 83 jet crashed vertically at high speed in Mali's desert, with a sudden loss of airspeed before plummeting, but the exact cause remains unclear due to the preliminary nature of the investigation.",
+   "sft": "The passage discusses the investigation and the crash, including the aircraft, the black box flight recorder, the black box flight recorder, and the black box flight recorder, which was used to infer a deliberate act but was not sufficiently advanced to provide a definitive cause for the tragedy.",
+   "dpo/demo0023": "The passage discusses the investigation of the crash and the defects, including the black box flight recorder, the black box flight recorder, and the black box flight recorder, but does not provide details about the aircraft's condition or the damage caused during the crash."
+  },
+  {
+   "task": "summarize",
+   "instruction": "List three bullet points summarizing the company's approach to decommissioning.",
+   "reference": "[\"Decommissioning will occur from 2010-2022 using the prompt dismantlement method.\", \"The company uses an internal/external sinking fund method to calculate annual decommissioning costs.\", \"Total decommissioning costs are estimated at $750 million, with $302 million already recorded in depreciation.\"]",
+   "sft": "- The Company's annual provision for decommissioning is expected to approximate $750 million in 1993 dollars.\n- The Company estimates total decommissioning costs to approximate $750 million in 1993 dollars.\n- The Company's annual provision for decommissioning is expected to approximate $750 million in 1993 dollars.",
+   "dpo/demo0023": "- The annual provision for decommissioning is expected to approximate $750 million in 1993 dollars, with $101 million of this balance deposited in external trust funds. - The updated study will not be used for recording decommissioning accruals until approved by the MPUC. - The annual provision for decommissioning is expected to approximate $750 million in 1993 dollars, with $101 million of this balance deposited in external trust funds."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Summarize the passage in one sentence.",
+   "reference": "The passage describes testimony from Sergeant Longshore and Detective Zimbrick regarding the investigation and witness identifications in a murder case against Fisher.",
+   "sft": "The court reviewed the trial court's decision and found that the appellant failed to meet his or her burden of proving either prong of the Strickland test, and the reviewing court accepted the trial court's factual findings and credibility determinations without independent review.",
+   "dpo/demo0023": "The passage discusses the development of the case against Fisher, the identification of witnesses, the investigation, and the development of a warrant for Fisher, highlighting that some witnesses had actually identified another person who was in jail at the time of the crimes."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"Only 40% of minimum-wage workers live in the bottom three income brackets.\", \"Raising the minimum wage may not significantly help children in poverty-stricken working families as many minimum wage earners do not live in poor families.\"]",
+   "sft": "- Labour’s policy to raise the minimum wage by $2 is not likely to help children in poverty-stricken working families.\n- The study suggests that raising the minimum wage by $2 would not only help children in poverty-stricken working families, but could also increase taxes and inflation.",
+   "dpo/demo0023": "- Labour’s policy to raise the minimum wage by $2 is not likely to help children in poverty-stricken working families.\n- The study suggests that raising the minimum wage by $2 would not only help children in poverty-stricken working families, but could also increase taxes and inflation, and reduce competitiveness."
+  },
+  {
+   "task": "summarize",
+   "instruction": "List three bullet points summarizing the pension and employee benefits.",
+   "reference": "[\"The Company has pension and profit sharing plans covering substantially all employees.\", \"Total pension expense for 1998, 1997, and 1996 was $7.5 million, $7.6 million, and $11.8 million, respectively.\", \"The funded status of Company-administered plans is detailed, with a discount rate of 7.00% in 1998 and 7.50% in 1997.\"]",
+   "sft": "- The Loan and Security Agreement contains a number of covenants that restrict the ability of Mid-State to dispose of assets, create liens on assets, engage in mergers, incur any unsecured or recourse debt, or make changes to their credit and collection policy.\n- The Company is required to maintain specified net income and net worth levels.\n- The Company is required to maintain specified net income and net worth levels.",
+   "dpo/demo0023": "- The Company is required to maintain specified net income and net worth levels.\n- The funding of retirement and employee benefit plans is in accordance with the requirements of the plans and, where applicable, in sufficient amounts to satisfy the 'Minimum Funding Standards' of the Employee Retirement Income Security Act of 1974."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"Appellant's claims are not cognizable under Rule 37.\", \"Postconviction relief is not warranted.\"]",
+   "sft": "- The court held that a constitutional claim is not in itself sufficient to trigger application of Rule 37.",
+   "dpo/demo0023": "- The court affirmed that the appellant's claims were not cognizable under Rule 37."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"Decommissioning costs are expected to be funded 45% by internal and 55% by external funds.\", \"The company has recorded $302 million in the accumulated provision for depreciation, with $101 million in external trust funds.\"]",
+   "sft": "- The annual provision for decommissioning is expected to be funded approximately 45 percent by internal funds and 55 percent by external funds.\n- The Company estimates total decommissioning costs will approximate $750 million in 1993 dollars, for which the Company has recorded $302 million in the accumulated provision for depreciation.",
+   "dpo/demo0023": "- The annual provision for decommissioning is expected to approximate $750 million in 1993 dollars, with $101 million of this balance deposited in external trust funds."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Compare the restrictive covenants under the term loans and revolving credit agreement with the other financial terms mentioned in the passage.",
+   "reference": "The term loans and revolving credit agreement include restrictions on dividend payments and additional indebtedness, whereas the restructuring with TIAA involved reducing the recorded obligation and issuing common shares to lenders. The quasi-reorganization allowed the company to eliminate prospective restructuring interest and record a credit to accumulated deficit.",
+   "sft": "The term loans and revolving credit agreement contain restrictive covenants that include restrictions on the payment of dividends and the incurrence of additional indebtedness. These covenants are more stringent than the other financial terms mentioned in the passage.",
+   "dpo/demo0023": "The term loans and revolving credit agreement contain restrictive covenants that include restrictions on the payments of dividends and the incurrence of additional indebtedness, while the revolving credit agreement provides for an amount not to exceed the Borrowing Base (as defined)."
+  },
+  {
+   "task": "summarize",
+   "instruction": "List three key tips from the passage for managing dry eyes.",
+   "reference": "[\"Take a 20-30 second break every 15 minutes to blink and allow your eyes to remoisturize.\", \"Use a humidifier and place a bowl of water near your heater to add moisture to dry indoor air.\", \"Incorporate omega-3 fatty acids from flax seeds or oily fish, or consider a daily supplement to alleviate dry eye symptoms.\"]",
+   "sft": "- Use a humidifier during the colder months to keep your eyes dry.\n- Use a humidifier during the colder months to keep your eyes dry.\n- Use a humidifier during the colder months to keep your eyes dry.",
+   "dpo/demo0023": "- Use a humidifier during the colder months to add moisture to dry indoor air.\n- Use a humidifier during the colder months to add moisture to dry indoor air.\n- Use a humidifier during the colder months to add moisture to dry indoor air."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"The detention of Darwin was not found to be an operative factor in causing his confession.\", \"Darwin could not claim the arrest under the bench warrant was illegal after the verdict.\"]",
+   "sft": "- Darwin claims that the arrest under the bench warrant was invalid due to its shortcomings.\n- The court found that the detention of Darwin in the custody of the state police was not an operative factor in causing, or bringing about, the confession.",
+   "dpo/demo0023": "- The detention of Darwin in the custody of the state police was not an operative factor in causing, or bringing about, the confession or reenactment of the crime.\n- The passage mentions that the detention of Darwin in the custody of the state police was not an operative factor in causing, or bringing about, the confession or reenactment of the crime."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"The ILS system uses infrared transmitter badges and sensors to provide location data of staff, patients, and equipment.\", \"The system can be integrated with various telephone systems and nurse call systems, as well as other manufacturers' PBXs.\"]",
+   "sft": "- The INFOSTAR/EPS Events Processing System collects information from the ILS locator system and generates alarms that signal personnel that a user defined parameter has been exceeded.\n- The INFOSTAR/EPS Events Processing System can be integrated with either the IDS telephone systems, allowing the activation of features and display of information at the nurse control station and patient stations.",
+   "dpo/demo0023": "- The INFOSTAR/EPS Events Processing System collects information from the ILS locator system and generates alarms that signal personnel that a user defined parameter has been exceeded.\n- The INFOSTAR/EPS Events Processing System can be integrated with either the IDS telephone systems, allowing the activation of features and display of information at the nurse control station and patient stations."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"Witnesses were shown photo lineups, but details varied between investigators.\", \"Detective Zimbrick based the warrant for Fisher on witness statements and suspect identifications.\"]",
+   "sft": "- The trial court's decision was not clearly erroneous.\n- The reviewing court accepts the trial court's factual findings and credibility determinations unless clearly erroneous, but the reviewing court independently applies the legal principles to the facts.",
+   "dpo/demo0023": "- The reviewing court accepts the trial court's factual findings and credibility determinations unless clearly erroneous, but reviews the reviewing court's decision independently for correctness."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Compare the accounting treatments for trading securities and securities held to maturity.",
+   "reference": "Trading securities are recorded at fair value with unrealized gains and losses included in other income, while securities held to maturity are reported at cost with adjustments for amortization of premiums and discounts, and interest income is recognized using the interest method over the period to maturity.",
+   "sft": "The Company's investments in securities are classified as trading securities and recorded at their fair values, while securities available for sale are classified as securities available for sale. Securities held to maturity are classified as trading securities and recorded at their fair values, while securities available for sale are classified as securities available for sale.",
+   "dpo/demo0023": "The Company's investments in securities are classified as trading securities and recorded at their fair values, while securities available for sale are classified as securities available for sale. Securities available for sale are classified as trading securities and recorded at their fair values, while securities held to maturity are classified as securities available for sale."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Summarize the passage in one sentence.",
+   "reference": "Larry Saunders, who pled guilty to first-degree robbery, is appealing his sentence, and his attorney is seeking to withdraw based on a thorough examination of the case, which Saunders has also reviewed and raised two issues against.",
+   "sft": "The Superior Court sentenced Saunders to a period of eight years at Level V incarceration to be suspended after serving five years for decreasing levels of supervision.",
+   "dpo/demo0023": "The Court must determine whether the appeal is wholly devoid of at least arguably appealable issues, and must consider the attorney's motion to withdraw and the accompanying brief, as well as Saunders's motion to affirm, in conjunction with Saunders's motion to affirm."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Summarize the revenue recognition policies of the Company in three bullet points.",
+   "reference": "- Revenue from cost-plus fixed-fee contracts is recognized as costs are incurred. - Revenue from fixed-bid type contracts is recognized on the percentage-of-completion method. - Revenue from time and materials and standard daily rate contracts is recognized when work is performed and costs incurred, respectively.",
+   "sft": "- Revenue from fixed-bid type contracts is recognized on the percentage-of-completion method of accounting, with costs and estimated profits recognized on the basis of contract terms.\n- Revenue from standard daily rate contracts is recognized on the basis of contract terms, with costs and estimated profits recognized on the basis of contract terms.\n- The Company provides for income taxes in accordance with the liability method, with deferred tax assets and liabilities recorded at the time such losses become known.",
+   "dpo/demo0023": "- Revenue from cost-plus fixed-fee contracts is recognized on the basis of estimated fee based on the relationship that contract costs incurred bear to management's estimate of total contract costs.\n- Revenue from standard daily rate contracts is recognized on the basis of estimated fee based on the relationship that contract costs incurred bear to management's estimate of total contract costs."
+  },
+  {
+   "task": "summarize",
+   "instruction": "List the key differences between cost-plus fixed-fee contracts and fixed-bid type contracts in terms of revenue recognition.",
+   "reference": "- Cost-plus fixed-fee contracts recognize revenue based on direct costs plus allowable indirect costs and a pro rata portion of estimated fee. - Fixed-bid type contracts recognize revenue based on the relationship that contract costs incurred bear to management's estimate of total contract costs.",
+   "sft": "- Cost-plus fixed-fee contracts are recognized on the percentage-of-completion method of accounting, while fixed-bid type contracts are recognized on the accrual basis.\n- The revenue from standard daily rate contracts is recognized on the basis of the contract costs incurred.\n- The revenue from standard daily rate contracts is recognized on the accrual basis, while the revenue from fixed-bid type contracts is recognized on the accrual basis.",
+   "dpo/demo0023": "The passage does not state the revenue recognition differences between cost-plus fixed-fee contracts and fixed-bid type contracts. It only mentions that the revenue from cost-plus fixed-fee contracts is recognized at amounts represented by the agreed-upon billing amounts and costs are recognized as incurred."
+  },
+  {
+   "task": "summarize",
+   "instruction": "Give the key holding of the passage in two bullet points.",
+   "reference": "[\"The court denied Payton’s motion for reconsideration, finding no new or compelling evidence.\", \"The court did not require any further determinations beyond the 2018 Order’s percentage distributions.\"]",
+   "sft": "- Payton filed her Complaint for Citation of Contempt and Complaint for Permanent Order of Protection after the 2018 Order was denied.\n- The court denied Payton’s motion for contempt and injunction, finding no new or compelling evidence warranting a change to the 2018 Order.",
+   "dpo/demo0023": "- The court in its 2018 Order failed to consider both Payton’s emotional attachment to the marital home and Lockhart’s alleged failure to make mortgage payments.\n- The court denied Payton’s motion for contempt and injunction, finding no new or compelling evidence warranting a change to the 2018 Order."
+  },
+  {
+   "task": "summarize",
+   "instruction": "List three bullet points summarizing the lease information.",
+   "reference": "[\"The California Bancshares, Inc. lease is renewable for an additional three years starting in February 2000.\", \"One tenant is on a month-to-month lease.\", \"The other tenets' leases are scheduled to expire over the next five years, as shown in a table not provided here.\"]",
+   "sft": "- The Partnership is not involved in any material legal proceedings.\n- The Partnership is not involved in any material legal proceedings.\n- The Partnership is not involved in any material legal proceedings.",
+   "dpo/demo0023": "- The California Bancshares, Inc. lease is renewable for an additional three year period.\n- The Partnership is not involved in any material legal proceedings."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence from the passage in plain English: 'In many places, the citizens make their own variation of this basic cucumber and tomato salad and name it after their country.'",
+   "reference": "People in many places create their own versions of this basic cucumber and tomato salad and name it after their country.",
+   "sft": "In many places, the citizens make their own variation of this basic cucumber and tomato salad.",
+   "dpo/demo0023": "In many places, the citizens make their own variation of this basic cucumber and tomato salad according to the passage."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Combine information from the passage about the Broselow/Hinkle[TM] pediatric emergency system and explain how it helps emergency personnel manage a pediatric emergency.",
+   "reference": "The Broselow/Hinkle[TM] pediatric emergency system uses a tape measure with color zones, color-coded emergency kits, and a custom organizer bag to help emergency room and EMS personnel quickly identify and organize the necessary supplies for managing a pediatric emergency, ensuring proper size of emergency supplies and drug dosages are used.",
+   "sft": "The Broselow/Hinkle[TM] pediatric emergency system helps emergency personnel manage a pediatric emergency by providing a series of color-coded single-patient use emergency kits or modules, which can be used in both a trauma, cardiac or respiratory pediatric emergency, and a pediatric emergency hospital.",
+   "dpo/demo0023": "The Broselow/Hinkle[TM] pediatric emergency system helps emergency personnel manage a pediatric emergency by providing accurate and timely information about the emergency, including the proper size of emergency supplies and correct drug dosages. This system can be used in the emergency room and EMS markets, offering accurate and timely information about the emergency."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this excerpt in simpler language for a non-lawyer to understand: 'Boston Gas may have or share responsibility for environmental cleanup of certain former gas plant sites, as described in Note 11. A subsidiary of New England Electric System has taken responsibility for cleaning up 11 of the 15 such sites owned by Boston Gas, but Boston Gas will still contribute a small amount. Eastern does not know exactly how much it will cost Boston Gas to clean up the remaining sites, but it's unlikely to have a big impact on its finances.'",
+   "reference": "Boston Gas might be responsible for cleaning up some old gas plant sites, as mentioned in Note 11. A company from New England Electric System is cleaning up 11 of the 15 sites, but Boston Gas will still help a little. We don't know the exact cost, but it's not expected to affect our finances much.",
+   "sft": "Eastern may have or share responsibility for cleaning up 11 of the 15 sites owned by Boston Gas, but Boston Gas has taken responsibility for cleaning up 11 of the 15 sites owned by Boston Gas. Eastern does not know exactly how much it will cost Boston Gas to clean up the remaining sites, but it does not know how much it will cost Boston Gas to clean up.",
+   "dpo/demo0023": "Boston Gas may have or share responsibility for environmental cleanup of certain former gas plant sites, but it's not known how much it will cost Boston Gas to clean up."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the following excerpt in a simpler style for a non-lawyer: 'During this period the pain continued and Land was not able to work full time. About two months after the accident he began to have pain in his right hip and back.'",
+   "reference": "Land continued to feel pain and couldn't work full-time after the accident. Two months later, he started hurting in his right hip and back.",
+   "sft": "During this time, the pain continued and Land was not able to work full time. About two months after the accident, he started to have pain in his left hip and back.",
+   "dpo/demo0023": "In the first few months after the accident, Land was unable to work full time. About two months after the accident, he started to have pain in his left hip and back."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence from the passage in plain English: 'He was distinguished for commander's artfulness and luck.'",
+   "reference": "He was recognized for his skillful leadership and good fortune as a commander.",
+   "sft": "He was distinguished for his artfulness and luck.",
+   "dpo/demo0023": "He was distinguished for commander's artfulness and luck."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence from the passage in plain English: 'While maintaining the necessary features and anatomical landmarks for CPR practices, ACTAR[R] and INFANTRY[R] manikins are far smaller and less expensive than full size manikins typically used for CPR training.'",
+   "reference": "ACTAR[R] and INFANTRY[R] manikins have all the important features needed for CPR practice, but they are much smaller and cheaper than the large manikins used for training.",
+   "sft": "The smaller size and affordable pricing of CPR training methods make them more expensive and more expensive. ACTAR[R] and INFANTRY[R] manikins are more expensive and more expensive than full size manikins.",
+   "dpo/demo0023": "The smaller size and affordable pricing of CPR training manikins make them more expensive and more expensive than full size manikins."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this excerpt for a non-lawyer: 'While it is true that a discovery procedure that imposes discovery burdens on criminal defendants must impose reciprocal burdens on the State in order to satisfy due process, see Wardius v. Oregon, 412 U.S. 470(II), 93 S. Ct. 2208, 37 L. Ed. 2d 82 (1973), we find that the amended discovery procedure does impose such reciprocal duties on the State.'",
+   "reference": "It's important that if the process requires a defendant to provide information, the state must also provide similar information. The amended process in this case requires the state to do so as well.",
+   "sft": "The amended discovery procedure requires the defendant to produce, at or before the guilt/innocence verdict, books, papers, documents, photographs, films, and tangible objects that the defendant intends to introduce into evidence in the sentencing phase.",
+   "dpo/demo0023": "The amended discovery procedure does impose such reciprocal burdens on criminal defendants, but it does not impose reciprocal burdens on the State."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Combine information from the passage about Creative Commons licenses and the government's recommendation for publicly funded agencies.",
+   "reference": "Publicly funded agencies are advised to use Creative Commons licenses, specifically the Attribution (CC BY) license, as it allows the most freedom for others to use their content while only requiring users to credit the creators. This aligns with New Zealand's Government Open Access and Licensing Framework (NZGOAL) recommendations.",
+   "sft": "The New Zealand Government Open Access and Licensing Framework (NZGOAL) recommends that you choose the most open licence (CC BY-NC-SA or CC BY-SA) for commercial use, which means any new work needs to also be licensed under the same terms.",
+   "dpo/demo0023": "The passage suggests that publicly funded agencies should make no distinction between commercial and non-commercial usage in their licenses, emphasizing that publicly funded agencies should make no distinction between commercial and non-commercial usage in their licenses."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence from the passage in plain English: Pursuant to the requirements of Section 13 or l5(d) of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized.",
+   "reference": "The company has made sure this report is signed according to the Securities Exchange Act of 1934, and has authorized the signatory to do so.",
+   "sft": "The registrant has duly caused this report to be signed on its behalf by the undersigned, according to the rules and regulations of the Securities Exchange Act of 1934.",
+   "dpo/demo0023": "The registrant has duly caused this report to be signed on its behalf by the undersigned, according to the rules and regulations of the Securities Exchange Act of 1934."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this excerpt in simpler language for a non-lawyer: 'Montana law allows for designation of local health departments, such as County Health, as the “reviewing authority” under Admin. R. M. 17.36.605(2)(a) (2014). See Admin. R. M. 17.36.101(47) (2016); §§ 76-4-102(17), 104(3)(a), MCA.'",
+   "reference": "Montana laws let local health departments, like County Health, be the ‘reviewing authority’ as stated in Admin. R. M. 17.36.605(2)(a) (2014). You can check Admin. R. M. 17.36.101(47) (2016) and MCA sections 76-4-102(17), 104(3)(a) for more details.",
+   "sft": "Montana law allows for the designation of local health departments, such as County Health, as the “reviewing authority” under Admin. R. M. 17.36.605(2)(a) (2014). See Admin. R. M. 17.36.101(47) (2016).",
+   "dpo/demo0023": "Montana law allows for designation of local health departments, such as County Health, as the “reviewing authority” under Admin. R. M. 17.36.605(2)(a) (2014). See Admin. R. M. 17.36.101(47) (2016)."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Compare the conditions for recovering the grant money with the conditions for returning it in case of default.",
+   "reference": "If we fail to maintain the low-income housing status, we must return the grant money, but we are entitled to a full return of the rate lock fees we paid, with no assurances of recovery.",
+   "sft": "The passage does not state whether the grant money is recovered in case of default. It only mentions that the grant money must be returned to the respective city.",
+   "dpo/demo0023": "The passage does not state the conditions for recovering the grant money. It only mentions that the grant money must be used for rehabilitation work and that the grant money must be returned to the respective city."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the following excerpt in plain English: '10.10 Cheniere Energy, Inc. 1997 Stock Option Plan (Incorporated by reference to Exhibit 10.25 of the Quarterly on Form 10-Q for the quarter ended November 31, 1997 (File No. 0-9092))*'",
+   "reference": "Cheniere Energy, Inc. has a stock option plan from 1997, which is included in the quarterly report filed on November 30, 1997.",
+   "sft": "Cheniere Energy, Inc. 1997 Stock Option Plan (Incorporated by reference to Exhibit 10.25 of the Quarterly on Form 10-Q for the quarter ended November 31, 1997 (File No. 0-9092))",
+   "dpo/demo0023": "The company's 1997 Stock Option Plan (Incorporated by reference to Exhibit 10.25 of the Quarterly on Form 10-Q for the quarter ended November 31, 1997 (File No. 0-9092))*"
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the following sentence: \"The Company's freight forwarding services involve arranging for the total transport of customers' freight from the shippers' location to the designated recipients, including the preparation of shipping documents and the providing of handling, packing and containerization services.\"",
+   "reference": "The Company arranges for customers' freight to be transported from the sender to the receiver, handling tasks like shipping document preparation, packing, and containerization.",
+   "sft": "The Company's freight forwarding services involve arranging for the total transport of customers' freight from the shippers' location to the designated recipients, including the preparation of shipping documents and the providing of handling, packing, and containerization services.",
+   "dpo/demo0023": "The Company's freight forwarding services involve arranging for the total transport of customers' freight from the shippers' location to the designated recipients, including the preparation of shipping documents and the providing of handling, packing and containerization services."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the passage in simpler language for a non-lawyer to understand.",
+   "reference": "Most remixes are made for TVs, computer screens, or small devices. The quality needs to be good for these screens. We have a guide on making digital content. Your content can be in one of five categories. Creative Commons offers free licenses to let others use your work. New Zealand's government suggests using the most open license, which lets anyone use your content as long as they give you credit. However, if you need money from commercial use, you can use a license that only allows non-commercial use. Adding a ShareAlike condition means anyone who uses your content must follow the same rules. This can make it harder for others to share their work.",
+   "sft": "You can create a digital work using a Creative Commons licence, a NonCommercial licence, or a CC BY-NC-SA. You can also use a Copyright License, or CC BY-NC-SA, to make it clear which copyright permissions you are giving and which you are withholding on a digital item.",
+   "dpo/demo0023": "The passage explains how to create digital content using Creative Commons and non-commercial licences. It also mentions that you can choose one of the Creative Commons licences with a NonCommercial (NC) element."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence from the passage in plain English: 'Under a 1990 amendment to the ordinance (adopted to reflect the fact that runway 6-24 was only extended by 355', not the proposed 1000') the maximum clearance above the Hagen property was approximately twelve feet.'",
+   "reference": "After the 1990 amendment, the highest point of any structure on Hagen's property could be about twelve feet above the runway 6-24 approach, since the runway was only extended by 355 feet, not the planned 1000 feet.",
+   "sft": "Under a 1990 amendment to the ordinance, the maximum clearance above the Hagen property was about twelve feet.",
+   "dpo/demo0023": "Under a 1990 amendment to the ordinance (adopted to reflect the fact that runway 6-24 was only extended by 355), the maximum clearance above the Hagen property was approximately twelve feet."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence from the passage: 'The research team measured body fatness using dual-energy X-ray absorpiometry, rather than body mass index (BMI), and found that feeding patterns, such as when infants were switched to solid food and whether they were bottle or breast fed, had little effect on obesity.'",
+   "reference": "The scientists measured body fat using a special X-ray method instead of BMI and found that feeding methods, like when babies start eating solid food and whether they are bottle-fed or breastfed, don't much affect whether they become obese.",
+   "sft": "The researchers found that when infants were switched to solid food and whether they were bottle or breast fed, they had little effect on obesity.",
+   "dpo/demo0023": "The researchers found that when infants were switched to solid food and whether they were bottle or breast fed, had little effect on obesity."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the sentence: 'SCHEDULE II - VALUATION AND QUALIFYING ACCOUNTS LHS GROUP INC. (IN THOUSANDS)' in plain English.",
+   "reference": "LHS Group Inc. Schedule II - Valuation and Qualifying Accounts (in thousands)",
+   "sft": "SCHEDULE II - VALUATION AND QUALIFYING ACCOUNTS LHS GROUP INC. (IN THOUSANDS)",
+   "dpo/demo0023": "SCHEDULE II: VALUATION AND QUALIFYING ACCOUNTS LHS GROUP INC. (IN THOUSANDS)"
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite this sentence for a non-lawyer: 'He administers any money or other property deposited with any person, bank, trust company, or other depository in the City of New Orleans, other than in a checking or savings department, and stands in the names of persons who are absent and not represented and have not been heard from for ten years or more.'",
+   "reference": "He manages any money or belongings stored with people, banks, or financial companies in New Orleans, except savings or checking accounts, for individuals who haven't been contacted for over ten years.",
+   "sft": "He administers any money or other property in the City of New Orleans, other than in a checking or savings department, and stands in the names of persons who are absent and not represented and have not been heard from for ten years or more.",
+   "dpo/demo0023": "He administers any money or other property deposited with any person, bank, trust company, or other depository in the City of New Orleans, other than in a checking or savings department."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the whole excerpt in non-legal language for a non-lawyer: 'On March 19th-20th, 1611, Pozharsky was injured during a rebellion. After being treated at a monastery and his home village, he was asked to lead a volunteer army to protect Moscow. His army stopped near the city in August, and in a battle with the Polish army, he won. This victory led to the Polish troops surrendering. Later, Pozharsky helped elect the new tsar and was honored with a statue.'",
+   "reference": "In March 1611, Pozharsky got hurt during a fight. After he was treated, he was asked to lead a group of volunteers to protect Moscow. His army got close to the city in August. In a battle with the Polish soldiers, he won. Because of this win, the Polish troops had to give up. Later, Pozharsky helped choose a new tsar and was honored with a statue.",
+   "sft": "On March 19th, 1611, Pozharsky was killed during a rebellion. After being treated at a monastery and his home village, he was honored with a statue. This victory led to the Polish army surrendering. Later, Pozharsky helped elect the new tsar and was honored with a statue.",
+   "dpo/demo0023": "On March 19th-20th, 1611, Pozharsky was killed during a rebellion. After being treated at a monastery and his home village, he won. This victory led to the Polish army surrendering. Later, Pozharsky helped elect the new tsar and was honored with a statue."
+  },
+  {
+   "task": "rewrite",
+   "instruction": "Rewrite the excerpt 'That argument, asking the jurors to consider what it would be like if they were in Orth's situation, is precisely the type of argument we have prohibited as golden rule argument.' in simpler terms.",
+   "reference": "That argument, telling the jurors to think about being in Orth's situation, is exactly the kind we've banned as a golden rule argument.",
+   "sft": "The argument is about the number of times Orth's condition's going to get worse with time.",
+   "dpo/demo0023": "The argument, asking the jurors to consider what it would be like if they were in Orth's situation, is exactly the type of argument we have prohibited as golden rule argument."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Who were the jurors in the case?",
+   "reference": "The passage does not mention the jurors. The case was a court ruling, and the information provided is about the legal decision made by the court.",
+   "sft": "The passage does not state the jurors in the case. It only mentions that the trial court reached the right conclusion in this case.",
+   "dpo/demo0023": "The jurors in the case were the jurors in the case who decided the case according to the passage."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What is the exact amount of the casino's net win for the year ended December 31, 1997?",
+   "reference": "The passage does not state the exact amount of the casino's net win for the year ended December 31, 1997. It only mentions that casino revenues are recognized as the net win from gaming activities.",
+   "sft": "The passage does not state the exact amount of the casino's net win for the year ended December 31, 1997. It only mentions that the amount of food and beverage, admissions and other items provided to customers without charge have been included in the casino's net win.",
+   "dpo/demo0023": "The passage does not state the exact amount of the casino's net win for the year ended December 31, 1997. It only mentions that the estimated value of food and beverage, admissions and other items provided to customers without charge has been included in revenues and a corresponding amount has been deducted as promotional allowances."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What were the exact terms of the contract between Fern Ridge and the defendant regarding the use of the road and mobile logger?",
+   "reference": "The passage does not state the exact terms of the contract between Fern Ridge and the defendant regarding the use of the road and mobile logger. It only mentions that the invitation extended to the use of the road and mobile logger on which the decedent was working.",
+   "sft": "The passage does not state the exact terms of the contract between Fern Ridge and the defendant regarding the use of the road and mobile logger. It only mentions that the contract was made with the defendant as the owner of the mobile logger.",
+   "dpo/demo0023": "The passage does not state the exact terms of the contract between Fern Ridge and the defendant regarding the use of the road and mobile logger. It only mentions that the defendant owed Fern Ridge the duty to maintain the road in a reasonably safe condition for the reception of those whom he invites upon it."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What happens if the lower swash plate is rotated along with the rotors?",
+   "reference": "The passage does not address what happens if the lower swash plate is rotated along with the rotors. It only describes the movement and functions of the swash plates.",
+   "sft": "If the lower swash plate is rotated along with the rotors, both the plates are pushed upwards, and the upper plate is raised.",
+   "dpo/demo0023": "If the lower swash plate is rotated along with the rotors, instead of pushing the whole swash plate only one side of the plate is raised, the angle of attack will be greater in that region where the swash plate is at a higher position."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Did the father and mother have a prenuptial agreement?",
+   "reference": "The passage does not mention any prenuptial agreement between the father and mother.",
+   "sft": "The passage does not mention whether the father and mother had a prenuptial agreement. It only mentions that the father and mother had a prenuptial agreement.",
+   "dpo/demo0023": "The passage does not state whether the father and mother had a prenuptial agreement. It only mentions that the father and mother had a prenuptial agreement."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "How does the prevalence of facet joint syndrome compare to other forms of arthritis?",
+   "reference": "The passage does not provide a comparison of the prevalence of facet joint syndrome to other forms of arthritis. It only mentions that osteoarthritis, which can lead to facet joint syndrome, is the most common form of arthritis.",
+   "sft": "The prevalence of facet joint syndrome is higher in people with arthritis, as it is more common in people who are 60 or older, according to the passage.",
+   "dpo/demo0023": "The prevalence of facet joint syndrome compared to other forms of arthritis is not as high as it is for other types of arthritis, such as osteoarthritis, which is more common in people who are 60 or older."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What was the outcome of the appeal in the Wayne Alexander Trust case?",
+   "reference": "The passage does not state the outcome of the appeal in the Wayne Alexander Trust case. It only mentions that the court denied the request for a stay of the circuit court order approving a municipal ordinance and required a supersedeas bond.",
+   "sft": "The passage does not state the outcome of the appeal in the Wayne Alexander Trust case. It only mentions that the court denied Sims relief on remand.",
+   "dpo/demo0023": "The passage does not state the outcome of the appeal in the Wayne Alexander Trust case. It only mentions that the court denied Sims relief on remand."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Was there any settlement between Hudson and Outlet before the court's decision?",
+   "reference": "The passage does not mention any settlement between Hudson and Outlet before the court's decision. It only describes the court's decision to reverse and remand the case.",
+   "sft": "The passage does not state whether there was any settlement between Hudson and Outlet before the court's decision. It only mentions that the court granted the motion to compel arbitration and that Hudson sued Outlet for fraud.",
+   "dpo/demo0023": "The passage does not state whether there was any settlement between Hudson and Outlet before the court's decision. It only mentions that the court granted the motion to compel arbitration and that Hudson sued Outlet for fraud."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What was the total number of Watkins dealerships across all cities mentioned?",
+   "reference": "The passage does not provide the total number of Watkins dealerships across all cities mentioned. It only mentions the approximate number of dealers in Birmingham and other cities.",
+   "sft": "The passage does not state the total number of Watkins dealerships across all cities mentioned. It only mentions that there are some 50 to 55 dealers around Birmingham.",
+   "dpo/demo0023": "The passage does not state the total number of Watkins dealerships across all cities mentioned. It only mentions that there are stores like the Watkins Company and that they agree to furnish a list to them to choose from."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What were the specific amendments made to the by-laws on May 29, 1975?",
+   "reference": "The passage does not specify the exact amendments made to the by-laws on May 29, 1975. It only mentions that amendments were made.",
+   "sft": "The passage does not state the specific amendments made to the by-laws on May 29, 1975. It only mentions that the by-laws were previously filed as an exhibit to Form N-8B-4 filed on March 13, 1975.",
+   "dpo/demo0023": "The passage does not state the specific amendments made to the by-laws on May 29, 1975. It only mentions that the by-laws were previously filed as an exhibit to Form N-8B-4 filed on March 13, 1975."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What was the outcome of the cross-claim filed by Safeco Title against Lincoln County Title?",
+   "reference": "The passage does not state the outcome of the cross-claim filed by Safeco Title against Lincoln County Title. It only mentions that both defendants counterclaimed against Malinak and moved for summary judgment on Malinak's claim against them.",
+   "sft": "The passage does not state the outcome of the cross-claim filed by Safeco Title against Lincoln County Title. It only mentions that Safeco Title paid to Novy the value of the timber rights.",
+   "dpo/demo0023": "The passage does not state the outcome of the cross-claim filed by Safeco Title against Lincoln County Title. It only mentions that Safeco Title paid to Novy the value of the timber rights."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "How many children were there in the Barbee v. Barbee case?",
+   "reference": "The passage does not specify the number of children in the Barbee v. Barbee case.",
+   "sft": "The passage does not state how many children were there in the Barbee v. Barbee case. It only mentions that the case was without authority to enter an award of alimony for the support of the child.",
+   "dpo/demo0023": "The passage does not state how many children were there in the Barbee v. Barbee case. It only mentions that the case was without authority to enter an award of alimony for the support of the child."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What was the specific date when 'Labor Matters' was published?",
+   "reference": "The passage does not state the specific date of publication for 'Labor Matters'. It only mentions the grade levels for which it is suitable.",
+   "sft": "The passage does not state the specific date when 'Labor Matters' was published. It mentions that 'Labor Matters' was published in 1938.",
+   "dpo/demo0023": "The passage does not state the specific date when 'Labor Matters' was published. It only mentions that 'Labor Matters' was published."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What is the exact wording of the 'other-insurance' clause in question?",
+   "reference": "The passage does not state the exact wording of the 'other-insurance' clause in question.",
+   "sft": "The passage does not state the exact wording of the 'other-insurance' clause in question. It only mentions that the 'other insurance' clause in the policy is required by West Virginia’s statutory exhaustion provision.",
+   "dpo/demo0023": "The passage does not state the exact wording of the 'other-insurance' clause in question. It only mentions that the 'other insurance' clause in the policy is required by West Virginia’s statutory exhaustion provision to provide primary coverage."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Did the psychiatrist's report suggest that Markus's lack of competency was due to recent events rather than his history?",
+   "reference": "The passage does not indicate whether the psychiatrist's report suggested that Markus's lack of competency was due to recent events rather than his history. The report mentions longstanding unhappiness and a history of abuse, but does not specify the time frame for these issues.",
+   "sft": "The passage does not state whether the psychiatrist's report suggested that Markus lacked the ability to understand the charges against him and, if he had been capable of appreciating the criminality of his conduct, would not have committed sexual acts on his children.",
+   "dpo/demo0023": "The passage does not state whether the psychiatrist's report suggested that Markus's lack of competency was due to recent events. It only mentions that the psychiatrist reported that Markus was very depressed and had longstanding unhappiness pertaining to loss and abandonment that may have been repressed."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What specific safety measures did the defendant fail to implement due to negligence?",
+   "reference": "The passage does not state specific safety measures that the defendant failed to implement. It only mentions that the defendant owed a duty of reasonable care to the invitee.",
+   "sft": "The passage does not state the specific safety measures the defendant failed to implement due to negligence. It only mentions that the defendant failed to implement due care to ensure the safety of the decedent during their visit.",
+   "dpo/demo0023": "The passage does not state the specific safety measures the defendant failed to implement due to negligence. It only mentions that the defendant knew of the existence of the unsafe condition and the existence of the necessary precautions."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Who were the plaintiffs in the case County of Bristol v. Secretary of the Commonwealth?",
+   "reference": "The passage does not state who the plaintiffs in the case County of Bristol v. Secretary of the Commonwealth were. It only mentions the title of the case and the sections of the statutes involved.",
+   "sft": "The plaintiffs in the case County of Bristol v. Secretary of the Commonwealth were the Secretary of the Commonwealth, the individual sections of St. 1959, c. 612, and the individual sections of St. 1959, c. 612, who were the plaintiffs in the case County of Topsfield v. State Racing Commn.",
+   "dpo/demo0023": "The plaintiffs in the case County of Bristol v. Secretary of the Commonwealth were the Secretary of the Commonwealth, the individual sections of St. 1959, c. 612, and the individual sections of St. 1959, c. 612, who were the plaintiffs in the case County of Topsfield v. State Racing Commn."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Was Bailey's argument about restitution supported by any legal authority?",
+   "reference": "The passage does not state whether Bailey's argument about restitution was supported by any legal authority. It only mentions that Bailey waived or abandoned the issue by not supporting his argument with pertinent authority or explaining why the argument is sound.",
+   "sft": "The passage does not mention any legal authority supporting Bailey's argument. It only discusses the court's decision in Bailey and the court's decision in Nelson.",
+   "dpo/demo0023": "The passage does not state whether Bailey's argument was supported by any legal authority. It only mentions that he waived or abandoned the issue by not supporting his argument with pertinent authority or explaining why the argument is sound despite a lack."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "What specific examples from the film were discussed in class?",
+   "reference": "The passage does not state specific examples from the film that were discussed in class.",
+   "sft": "The passage does not provide specific examples of the types of examples discussed in the film. It only mentions that the film was a series of short stories and that the students discussed their personal responses.",
+   "dpo/demo0023": "The passage does not state specific examples from the film. It only mentions that the film was a series of short stories and that the students discussed their personal responses."
+  },
+  {
+   "task": "unanswerable",
+   "instruction": "Did the deputy prosecutor intentionally refer to Jackson Jones in his closing argument?",
+   "reference": "The passage does not state whether the deputy prosecutor intentionally referred to Jackson Jones. It only mentions that the reference was an inadvertent statement made during his closing arguments.",
+   "sft": "The passage does not state whether the deputy prosecutor intentionally referred to Jackson Jones in his closing argument. It only mentions that the court's decision was far from an abuse of discretion and appears eminently reasonable.",
+   "dpo/demo0023": "The passage does not state whether the deputy prosecutor intentionally referred to Jackson Jones in his closing argument. It only mentions that the court's decision was far from an abuse of discretion and appears eminently reasonable."
+  }
+ ]
+}

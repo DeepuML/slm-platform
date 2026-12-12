@@ -1,0 +1,92 @@
+[
+ {
+  "id": "qa-0",
+  "task": "qa",
+  "label": "Grounded Q&A",
+  "source": "case-law",
+  "passage": "The defendant in error was one of two persons against whom the action was filed in the county court. He will be referred to as Koehler. Waldens filed the action against Koehler and one Hurd to enforce payment of the cost of installation of a furnace in a residence property belonging to Koehler. Judgment was entered in favor of the defendant Koehler to review which Waldens are here on writ of error. Pertinent facts which give rise to the controversy are not in dispute. In substance they are as follows: One Hurd was a real estate broker. He was the agent of one Ericson for the purpose of selling property in Englewood, Colorado, upon which the construction of a residence had been started but not completed. Koehler bought the property from Ericson, and thereupon entered into an agreement with Hurd. Koehler freely admitted that a letter from Hurd which was introduced in evidence was a correct statement of the contract which he had with Hurd. This document is as follows: *381 Under this contract, Hurd saw to it that the building was completed. September 2nd, 1954 a contract was entered into with Waldens for the installation of a furnace in the residence. This contract was executed by the purchaser as follows: The furnace was installed. It has not been paid for. Koehler denied liability on the ground that Hurd was an independent contractor.",
+  "instruction": "How does the passage indicate that the contract between Koehler and Hurd was detailed?",
+  "reference": "The passage indicates that the contract between Koehler and Hurd was detailed because Koehler freely admitted that a letter from Hurd, which was introduced in evidence, was a correct statement of the contract. This suggests the contract was substantial enough to be memorialized in writing and acknowledged by both parties."
+ },
+ {
+  "id": "qa-1",
+  "task": "qa",
+  "label": "Grounded Q&A",
+  "source": "fineweb-edu",
+  "passage": "All of these issues are very personal and very important when discussing feminist ideas. Without discussing these issues, you’re left with a very exclusive idea of the relationship between men and women. Two of the major issues within sex and sexuality are the sexual double standard and male and female sexual pleasure. These issues are two of the more important ones because the sexual double standard and sexual pleasure both create the foundation of the roles between males and females. They create positions of power and submission which shouldn’t take a mental formation in sexual intercourse. The double standard is something that everyone has either experienced or heard of and in its simplest form is the “he’s a stud, she’s a slut” philosophy. This refers to society’s reaction to the difference in sexual promiscuity between men and women. Meaning, when a man has had many sexual partners, he is considered highly by his peers, however, when a woman has had many sexual partners, this leads to ridicule and is generally looked down upon by society. This creates an uneven mentality between men and women where it is okay for men to “conquer” many women, but women are only supposed to be the ones “conquered” and are not expected to do “conquering” at all. This is the power and submission roles being played out within society where the men are the ones in power and the ones who have more freedom while the women are the ones...",
+  "instruction": "What is the sexual double standard according to the passage?",
+  "reference": "The sexual double standard is the 'he’s a stud, she’s a slut' philosophy, where society reacts differently to the sexual promiscuity of men and women, leading to men being praised and women being ridiculed for having many sexual partners."
+ },
+ {
+  "id": "extract-0",
+  "task": "extract",
+  "label": "Extraction",
+  "source": "fineweb-edu",
+  "passage": "In order to find the answer you have to look at the IQ test. Write in the comment what you notice hidden behind the black and white lines. An optical illusion is a mind-bending illustration of an object It is your task to spot the differences between the two pictures. These differences can range from subtle changes in colour or shape to more obvious variations Optical Illusion to Test Your IQ: An optical illusion is a mind-bending illustration of an object, a drawing, or a picture that has different appearances Put + if you found. Find the Aladdin’s lamp hidden among the objects in the picture in 11 seconds if you can. Link in the comments. 👇👇👇 Optical Illusion for IQ Test: People with high IQ can solve this optical illusion test. Only 2% of people can find Aladdin’s lamp hidden among the Put + if you found. Can you spot 16 Tigers hidden in the forest picture within 21 secs? Link in the comments. 👇👇👇 Optical Illusion for Testing Your IQ: People with high intelligence can spot 16 tigers hidden in the forest picture. Did you spot all the hidden tigers Brain teasers are great tools to test yօսr creativity and critical thinking skills. Check if you have a big brain by guessing all the country names in 9 seconds! Amidst all the commotion, an envelope has expertly hidden itself, and the challenge for you is to find it in 7 seconds. Individuals with high attention",
+  "instruction": "Classify the optical illusions by the task they require (finding a hidden object, spotting differences, or guessing something).",
+  "reference": "[{\"name\": \"Find the Aladdin’s lamp hidden among the objects\", \"task\": \"Finding a hidden object\"}, {\"name\": \"Find 16 Tigers hidden in the forest picture\", \"task\": \"Finding a hidden object\"}, {\"name\": \"Guess all the country names\", \"task\": \"Guessing something\"}]"
+ },
+ {
+  "id": "extract-1",
+  "task": "extract",
+  "label": "Extraction",
+  "source": "sec",
+  "passage": "The maximum term of the options is 6 years, and they generally vest equally over 4 years. As of December 31, 1999, total options issued for VIR and ERI represent 9% and 12%, respectively, of the shares currently outstanding. Vested options consist of 4% and 5% of the currently outstanding shares of VIR and ERI, respectively. No compensation expense was recognized for these plans. Had compensation cost been determined pursuant to FASB Statement No. 123, net income (loss) and earnings per share would have been: Item 10. Directors and Executive Officers of the Registrant. (a) Identification of Directors Time Period Date Term Position Name Expires Age Position Held Steven Markowitz Next Annual 46 Director Since 1980 Meeting in 2000 Eugene Moroz Next Annual 76 Director Since 1968 Meeting in 2000 Leonard W. Helfrich (1) Next Annual 70 Director 1964 - 1968 and Meeting in 2000 1972 to present Orville G. Hawk (1) Next Annual 82 Director Since 1989 Meeting in 2000 Albert F. Schuster (1) Next Annual 80 Director Since 1989 Meeting in 2000 Martha Markowitz Next Annual 78 Director Since 1991 Meeting in 2000 Jeffrey L. Schucker (1) Next Annual 45 Director Since July 1996 Meeting in 2000 Ernest Choquette Next Annual 46 Director Since April 1998 Meeting in 2000 (b) Identification of Executive Officers. Time Period Date Term Position Name Expires Age Position Held Steven Markowitz Next Annual 46 President 1990 to Meeting in 2000 present Leonard W.",
+  "instruction": "Identify the vesting percentage and total issued percentage of options for each company as of December 31, 1999, and calculate the difference in percentages.",
+  "reference": "{\"VIR\": {\"issued\": \"9%\", \"vested\": \"4%\", \"difference\": \"5%\"}, \"ERI\": {\"issued\": \"12%\", \"vested\": \"5%\", \"difference\": \"7%\"}}"
+ },
+ {
+  "id": "summarize-0",
+  "task": "summarize",
+  "label": "Summarize",
+  "source": "sec",
+  "passage": "Sprinzen was employed by Ingres Corp. as Vice President, Engineering. From December 1979 to June 1984, Mr. Sprinzen was employed by Candle Corp., a mainframe software management tools company, where his last position was Vice President, Technology. Mr. Sprinzen holds a B.S. degree in electrical engineering from The Cooper Union. JONATHAN MCKAY was elected to Senior Vice President, Marketing in May 1999. Prior to that, Mr. McKay served as Vice President, EAI Business Unit from January 1999 to May 1999 and served as Director of European Distributor Operations, where he established new subsidiaries in Switzerland, Belgium and Holland, from April 1997 to January 1999. From April 1992 to April 1997, Mr. McKay was employed by Sybase, Inc., a database software company, most recently as its European Sales Operations Director. Prior to that, Mr. McKay spent three years as Sales & Marketing Director for the financing company Unison Group plc, as well as seven years with United Leasing plc as its European Operations Director. PAUL BUTTERWORTH has served as Senior Vice President and Chief System Architect of the Company since March 1991. From September 1990 to March 1991, Mr. Butterworth was employed by Servio Corp., a manufacturer of object-oriented database management systems, most recently as Vice President, Engineering. From September 1980 to September 1990, Mr. Butterworth was employed by Ingres Corp.",
+  "instruction": "Provide a three-item bullet point summary of the passage.",
+  "reference": "[\"Sprinzen was Vice President, Engineering at Ingres Corp and Vice President, Technology at Candle Corp.\", \"McKay was previously a Sales & Marketing Director at Unison Group plc and United Leasing plc.\", \"Butterworth has been with the unnamed company since March 1991 in various engineering roles.\"]"
+ },
+ {
+  "id": "summarize-1",
+  "task": "summarize",
+  "label": "Summarize",
+  "source": "fineweb-edu",
+  "passage": "If your rabbit is shedding and losing fur, a trip to the vet is necessary. Facial swelling is another sign of the poor health of a rabbit. Respiratory problem; if you notice that your rabbit is having difficulty breathing, get it to a doctor as soon as possible. Dental Health is another important factor to consider. The teeth of a rabbit grow with them throughout their lives so there’s a need to keep the teeth healthy and at the proper length. This can be done by buying a wooden chewy toy preferably from the vet to be sure that there are no chemicals present in the toy. Rabbits are self-grooming animals and often don’t need help getting clean. Water is dangerous to use as it could lead to hypothermia. The best way to clean your rabbit is to softly brush the dirt off their fur. Specially made bunny brushes are available at your local pet store. If a rabbit gets dirty by hopping into a muddy area, you may want to help get it clean. Since water makes a rabbit go into shock, it is not an ideal cleaning agent. Use cornstarch on the muddy area and gently brush the dirt with a bunny grooming comb. Indoor rabbits find it hard to wear down their nails since they’re always inside and not digging in the garden. You need to help them trim their nails. You can get a rabbit nail trimmer from your local pet store or your vet.",
+  "instruction": "List three important points about rabbit care from the passage.",
+  "reference": "[\"Rabbit's teeth need to be kept healthy and at the proper length.\", \"Do not use water to clean rabbits; use cornstarch and brushes instead.\", \"Trim rabbit's nails regularly as indoor rabbits cannot wear them down naturally.\"]"
+ },
+ {
+  "id": "rewrite-0",
+  "task": "rewrite",
+  "label": "Plain-English rewrite",
+  "source": "case-law",
+  "passage": "He could only cut the logs on the Griffin tract and deliver them to Tullos' mill. All arrangements had to meet with the approval of both Tullos and Griffin. This is further substantiated by the fact that when Stevens was killed, Tullos cancelled *239 future delivery of timber from the Griffin tract. Under these circumstances, there could not be the relationship of vendor and vendee between Tullos and Mitchell. Mitchell was an independent contractor, and, as such, he endeavored to protect his employees. He stated that he paid Tullos certain amounts to cover workmen's compensation liability. It was his understanding that Tullos was to subscribe for coverage under a policy which he, Tullos, carried. The Workmen's Compensation Law speaks with authority. In LSA-R.S. 23:1061, it provides: Having established that at best Mitchell was an independent contractor, it follows that Tullos was the principal contractor and as such was primarily liable to Mrs. Bonnie Stevens, widow of O. D. Stevens. Kline v. Dawson, 230 La. 901, 89 So. 2d 385. The next question presented is whether Tullos' insurer, Consolidated Underwriters, is responsible for the liability. Tullos' coverage reads as follows: Item 4 classified Tullos' operations as follows: The insurance contract constituted the law between Tullos and Consolidated Underwriters.",
+  "instruction": "Rewrite 'The insurance contract constituted the law between Tullos and Consolidated Underwriters.' for a non-lawyer.",
+  "reference": "The insurance agreement set the rules for Tullos and Consolidated Underwriters."
+ },
+ {
+  "id": "rewrite-1",
+  "task": "rewrite",
+  "label": "Plain-English rewrite",
+  "source": "case-law",
+  "passage": "He could only cut the logs on the Griffin tract and deliver them to Tullos' mill. All arrangements had to meet with the approval of both Tullos and Griffin. This is further substantiated by the fact that when Stevens was killed, Tullos cancelled *239 future delivery of timber from the Griffin tract. Under these circumstances, there could not be the relationship of vendor and vendee between Tullos and Mitchell. Mitchell was an independent contractor, and, as such, he endeavored to protect his employees. He stated that he paid Tullos certain amounts to cover workmen's compensation liability. It was his understanding that Tullos was to subscribe for coverage under a policy which he, Tullos, carried. The Workmen's Compensation Law speaks with authority. In LSA-R.S. 23:1061, it provides: Having established that at best Mitchell was an independent contractor, it follows that Tullos was the principal contractor and as such was primarily liable to Mrs. Bonnie Stevens, widow of O. D. Stevens. Kline v. Dawson, 230 La. 901, 89 So. 2d 385. The next question presented is whether Tullos' insurer, Consolidated Underwriters, is responsible for the liability. Tullos' coverage reads as follows: Item 4 classified Tullos' operations as follows: The insurance contract constituted the law between Tullos and Consolidated Underwriters.",
+  "instruction": "Rewrite the whole excerpt 'All arrangements had to meet with the approval of both Tullos and Griffin. This is further substantiated by the fact that when Stevens was killed, Tullos cancelled future delivery of timber from the Griffin tract.' in simpler terms.",
+  "reference": "All plans needed Tullos and Griffin's okay. When Stevens died, Tullos stopped delivering logs from the Griffin land."
+ },
+ {
+  "id": "unanswerable-0",
+  "task": "unanswerable",
+  "label": "Unanswerable",
+  "source": "case-law",
+  "passage": "County of Bristol v. Secretary of the Commonwealth, 324 Mass. 403, 406-407. The individual sections of St. 1959, c. 612, are not in conflict with one another when read in context. See Selectmen of Topsfield v. State Racing Commn. 324 Mass. 309, 312-313. Taken as a whole the legislation embodied in c. 612 is plain and unambiguous. General Laws c. 92, § 5A, imposes upon the commission the duty to establish, not later than September 1, 1960, and in every fifth year thereafter, the proportions in which each city and town in the Metropolitan Sewerage System shall annually pay money to the Commonwealth to meet interest and principal requirements of the system, using the formula enunciated in § 5 of G.L.c. 92, as inserted. The Legislature, by means of St. 1959, c. 612, § 5, has determined the percentages which the commission must adopt in establishing the proportions on or before September 1, 1960. Section 5 of c. 612, St. 1959, does not nullify or replace the formula set down in G.L.c. 92, § 5, so far as the September 1, 1960, establishment of proportions is concerned, but rather effectuates it. Since it was the purpose of the Legislature to set up a new system of apportionment of debt charges it is only logical that the Legislature would use its system in arriving at the percentages embodied in St.",
+  "instruction": "What was the total amount of money collected from the cities and towns in the Metropolitan Sewerage System in 1960?",
+  "reference": "The passage does not state the total amount of money collected from the cities and towns in the Metropolitan Sewerage System in 1960. It only mentions the establishment of proportions for the annual payment by each city and town."
+ },
+ {
+  "id": "unanswerable-1",
+  "task": "unanswerable",
+  "label": "Unanswerable",
+  "source": "case-law",
+  "passage": "P. 25 (a), 378 Mass. 896 (effective July 1, 1979), the defendant moved for a required finding of not guilty on the ground that the Commonwealth had proved an escape from a house of correction work release program, G.L.c. 127, § 86F, not a violation of the general escape statute, G.L.c. 268, § 16. The judge denied the motion, found the defendant guilty, and sentenced him to serve three to five *61 years at the Massachusetts Correctional Institution Walpole. The defendant appealed, and we transferred the case here on our own motion. The appeal was argued before us on May 5, 1980, and we issued an order on May 7, 1980, the relevant portion of which is set forth in the margin.[1] A review of the trial transcript shows that, on August 4, 1978, Best was sentenced for one year to the Hampden County house of correction. Six months later, he was transferred to the prerelease center at the house of correction. The center conducted a work-release program[2] in which the defendant held three jobs: at Westover Knitting Mills, the local YMCA, and a car wash. For the YMCA job, he generally left the prison around 7 P.M. and was due back around 10 P.M. At 7:30 P.M. on April 14, 1979, Willie Smith, a counsellor at the prerelease center, drove Best to his job at the YMCA. Best did not return to the prison.",
+  "instruction": "What was Willie Smith's occupation before becoming a counsellor at the prerelease center?",
+  "reference": "The passage does not state Willie Smith's occupation before becoming a counsellor at the prerelease center."
+ }
+]

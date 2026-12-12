@@ -78,7 +78,8 @@ def main():
     torch.manual_seed(T.seed)
     torch.backends.cuda.matmul.allow_tf32 = True
 
-    train, val = Windows(config.TRAIN_TOKENS_DIR), Windows(config.VAL_TOKENS_DIR)
+    tok_root = os.environ.get("TOKENS_ROOT", config.TOKENS_DIR)
+    train, val = Windows(f"{tok_root}/train"), Windows(f"{tok_root}/val")
     seqs_per_step = T.global_batch_tokens // SEQ                 # 512
     per_rank = seqs_per_step // world
     accum = per_rank // T.micro_batch_size
