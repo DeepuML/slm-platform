@@ -41,11 +41,8 @@ tok = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo).eval()   # runs on CPU
 
 TEMPLATE = "### Passage:\n{passage}\n\n### Question:\n{instruction}\n\n### Answer:\n"
-prompt = TEMPLATE.format(
-    passage=("The Borrower shall deliver audited financial statements to the Lender within 120 days "
-             "after the end of each fiscal year. Failure to do so constitutes an Event of Default."),
-    instruction="When must the Borrower deliver audited financial statements?",
-)
+prompt = TEMPLATE.format(passage="The lease begins on March 1, 2020 and runs for five years.",
+                         instruction="When does the lease begin?")
 ids = tok(prompt, return_tensors="pt", add_special_tokens=False).input_ids
 with torch.no_grad():
     out = model.generate(ids, max_new_tokens=160, do_sample=False, eos_token_id=1, pad_token_id=2)
@@ -54,6 +51,22 @@ print(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True))
 
 Use the template exactly as written, with no BOS token. Prompt plus answer must fit in **1,024 tokens**;
 training passages were about 300-600 tokens.
+
+## Real examples, including failures
+
+Greedy decoding on three short prompts, copied as produced. This is a spot check, not a benchmark.
+
+Passage A: *"The Borrower shall deliver audited financial statements to the Lender within 120 days after the end of
+each fiscal year. Failure to do so constitutes an Event of Default."*
+Passage B: *"The lease begins on March 1, 2020 and runs for five years."*
+
+| Question | DPO model | SFT model |
+|---|---|---|
+| A: When must the Borrower deliver audited financial statements? | **Wrong:** "The passage does not state whether the Borrower must deliver audited financial statements to the Lender within 120 days after the end of each fiscal year. It only mentions that failure to do so constitutes an Event of Default." | Right: "The Borrower must deliver audited financial statements to the Lender within 120 days after the end of each fiscal year, as stated in the passage." |
+| B: When does the lease begin? | Right: "The lease begins on March 1, 2020 and runs for five years." | Right: "The lease begins on March 1, 2020, and runs for five years." |
+| B: What is the monthly rent? (not in the passage) | **Wrong:** "The monthly rent is the sum of the monthly rent payments for the lease, plus the monthly percentage rent for the lease term." | **Wrong, invented:** "The monthly rent is $1,000 per month, which is the sum of $1,000 per month for the first year, ..." |
+
+The DPO model is preferred on average by the AI judges, but it is not better on every prompt. Try `sft/` too.
 
 ## What is in this repository
 
@@ -164,6 +177,7 @@ Reference answers 14.9, SFT 15.2, DPO 15.2. SMOG measures reading difficulty onl
 ## Limitations
 
 - **Hallucination.** It can state names, figures and holdings that are not in the passage.
+- **Wrong refusals.** It can say the passage does not state something that it does state.
 - **Little world knowledge.** At 125M parameters it should be used to work from a passage, not to recall facts.
 - **Short context.** 1,024 tokens in total.
 - **Narrow domain.** US legal and SEC text in English. Other domains are likely to be worse.
